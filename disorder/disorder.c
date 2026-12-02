@@ -27,7 +27,4 @@ double ft_compute_disorder(t_stack *stack)
         tmp1 = tmp1->next;
     }
     return ((double)mistakes / (double)total_pairs);
-
-
-    
 }
