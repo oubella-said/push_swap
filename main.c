@@ -62,6 +62,7 @@ int main()
     pa(a, B);
     printf("after : %d\n", a->node->num);
     printf("%d", B->node->num);
+    ft_clear_stack(&a);
+    ft_clear_stack(&B);
 
-    
 }
