@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:39:05 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/23 14:00:08 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:00:18 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ void    ft_add_back(t_stack *stack, t_node *node)
     if (!stack->node)
     {
         stack->node = node;
+        node->next = node;
+        node->prev = node;
         stack->size++;
         return ;
     }
