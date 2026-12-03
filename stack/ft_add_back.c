@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_add_back.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:39:05 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/02 20:29:36 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:15:50 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void    ft_add_back(t_stack *stack, t_node *node)
 {

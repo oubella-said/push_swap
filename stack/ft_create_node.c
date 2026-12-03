@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_node.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:11:32 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/02 20:29:44 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:16:06 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 // function to create the node
 t_node  *ft_create_node(int num)
 {

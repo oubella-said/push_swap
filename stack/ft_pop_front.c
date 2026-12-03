@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pop_front.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 21:15:57 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/03 10:18:05 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:16:19 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 t_node  *ft_pop_front(t_stack *stack)
 {
