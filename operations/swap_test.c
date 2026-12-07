@@ -23,3 +23,8 @@ void sa(t_stack b)
         return ;
     ft_swap(b);
 }
+void ss(t_stack *a, t_stack *b)
+{
+    sa(a);
+    sb(b);
+}
