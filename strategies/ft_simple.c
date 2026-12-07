@@ -21,3 +21,5 @@ void	ft_ins_sort(int *arr, int size)
 		i++;
 	}
 }
+
+// 
