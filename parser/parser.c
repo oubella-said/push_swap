@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/07 17:13:35 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:29:39 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,17 +69,39 @@ int  ft_isflag(char *flag, t_stacks *stacks)
 {
     if (!strcmp(flag, "--simple"))
     {
-          
+        if(stacks->stratigie->simple)
+            return 0;
+        stacks->stratigie->simple = true;
         return 1;
     }
     else if (!strcmp(flag, "--medium"))
+    {
+        if(stacks->stratigie->medium)
+            return 0;
+        stacks->stratigie->medium = true;
         return 1;
+    }
     else if (!strcmp(flag, "--complex"))
+    {
+        if(stacks->stratigie->complex)
+            return 0;
+        stacks->stratigie->complex = true;
         return 1;
+    }
     else if (!strcmp(flag, "--bench"))
+    {
+        if(stacks->bench)
+            return 0;
+        stacks->bench = true;
         return 1;
+    }
     else if (!strcmp(flag, "--adaptive"))
+    {
+        if(stacks->stratigie->adaptive)
+            return 0;
+        stacks->stratigie->adaptive = true;
         return 1;
+    }
     return 0;
 }
     
@@ -88,7 +110,8 @@ void ft_manage_input(int argc, char *argv[])
     int  i;
     
     t_stacks *stacks = ft_create_stacks('a', 'b');
-    printf("%c", stacks->a->name);
+    if (!stacks)
+        return ;
     i = 1;
     while (argc > 0)
     {
