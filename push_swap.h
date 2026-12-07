@@ -62,6 +62,6 @@ void    ft_clear_stack(t_stack **stack);
 
 //stacks operations
 void    ft_clear_stacks(t_stacks *stacks);
-t_stacks *ft_create_stacks(char name1, char name2);
+t_stacks *ft_create_stacks(t_stack *a, t_stack *b);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/07 18:29:39 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:19:39 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,36 +18,48 @@ the usre and feed it to teh outher functions
 #include <string.h>
 char	**ft_split(char const *s, char c);
 int	ft_atoi(const char *nptr);
-int ft_feed_stack(char *arg)
+int ft_feed_stack(char *arg,t_stacks *stacks)
 {
-    int i;
-    i = ft_atoi(arg);
-    printf("%d", i);
+    int number;
+    int i = 0;
+    number = ft_atoi(arg);//u should add the cheak if the numbre is more than the integer 
+    if (!stacks->a->node)
+    {    
+        ft_add_front(stacks->a, ft_create_node(number));
+        return 1;
+    }
+    while(i < stacks->a->size)
+    {
+        
+        if (stacks->a->node->num == number)
+            return 0;
+        i++;
+    }
+    ft_add_front(stacks->a, ft_create_node(number));
     return 1;
-    
 }
 
-int ft_manage_splits(char *arg, int *space)
+int ft_manage_splits(char *arg, int *space, t_stacks *stacks)
 {
     char **args;
     int i;
     
-    if (!args || !*args)
-        return 0;
+    //if (!args || !*args)
+    //    return 0;
     if (!space)
-        if (!ft_feed_stack(arg))
+        if (!ft_feed_stack(arg, stacks))
             return (0);
     i = 0;
     args = ft_split(arg, ' ');
     while(args[i])
     {
-        if (!ft_feed_stack(args[i]))
+        if (!ft_feed_stack(args[i], stacks))
             return 0;
         i++;
     }
     return 1;
 }
-int     ft_isdigit(char *arg)
+int     ft_isdigit(char *arg, t_stacks *stacks)
 {
     int space = 0;
     size_t i = 0;
@@ -56,70 +68,82 @@ int     ft_isdigit(char *arg)
         return (0);
     while(arg[i])
     {
-        if (!(arg[i] >= '0' && arg[i] <= '9') && (arg[i] != 32) && (arg[i] != '-') )
+        if (!(arg[i] >= '0' && arg[i] <= '9') && (arg[i] != 32) && (arg[i] != '-') )   
             return(0);
         i++;
         space++;
     }
-    if (!ft_manage_splits(arg, &space))
+    if (!ft_manage_splits(arg, &space, stacks))
         return 0;
     return (1);
 }
 int  ft_isflag(char *flag, t_stacks *stacks)
 {
-    if (!strcmp(flag, "--simple"))
-    {
-        if(stacks->stratigie->simple)
+    if(stacks->stratigie->simple || stacks->stratigie->medium || stacks->stratigie->complex)
             return 0;
+    else if (!strcmp(flag, "--simple"))
+    {
         stacks->stratigie->simple = true;
         return 1;
     }
     else if (!strcmp(flag, "--medium"))
     {
-        if(stacks->stratigie->medium)
-            return 0;
         stacks->stratigie->medium = true;
         return 1;
     }
     else if (!strcmp(flag, "--complex"))
     {
-        if(stacks->stratigie->complex)
-            return 0;
         stacks->stratigie->complex = true;
         return 1;
     }
     else if (!strcmp(flag, "--bench"))
     {
-        if(stacks->bench)
+        if(stacks->bench)//fix add : add a ft_is_mode
             return 0;
         stacks->bench = true;
         return 1;
     }
     else if (!strcmp(flag, "--adaptive"))
     {
-        if(stacks->stratigie->adaptive)
+        if(stacks->stratigie->adaptive)//fix 
             return 0;
         stacks->stratigie->adaptive = true;
         return 1;
     }
     return 0;
 }
-    
-void ft_manage_input(int argc, char *argv[])    
+void ggprint(t_stacks *stacks)
+{
+    t_node  *tmp = stacks->a->node;
+    int i;
+
+    i = 0;
+    while (i < stacks->a->size)
+    {
+        printf("%d", tmp->num);
+        tmp = tmp->next;
+        i++;
+    }
+}   
+int  ft_manage_input(int argc, char *argv[])    
 {
     int  i;
+    int j = 0;//
     
-    t_stacks *stacks = ft_create_stacks('a', 'b');
+    t_stacks *stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
     if (!stacks)
-        return ;
+        return 0;
     i = 1;
-    while (argc > 0)
+    while (i < argc)
     {
-        if(!ft_isdigit(argv[i]) && !ft_isflag(argv[i], stacks))
-            return ;
+        if(!ft_isdigit(argv[i], stacks) && !ft_isflag(argv[i], stacks))
+        {
+            ft_clear_stacks(stacks);
+            return 0;
+        }
         i++;
-        argc--;
     }
+    return 1;
 }
 int     main(int argc, char *argv[])
 {
