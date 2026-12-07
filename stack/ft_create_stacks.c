@@ -1,21 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_creat_stacks.c                                  :+:      :+:    :+:   */
+/*   ft_create_stacks.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:51:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/07 16:35:22 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:14:09 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-t_stacks *ft_create_stacks(char name1, char name2)
+t_stacks *ft_create_stacks(t_stack *a, t_stack *b)
 {
-    t_stack *a = ft_create_stack(name1);
-    t_stack *b = ft_create_stack(name2);
     
     t_stacks *stacks = malloc(sizeof(t_stacks));
     stacks->a = a;
