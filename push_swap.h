@@ -22,19 +22,28 @@ typedef struct s_stack
     char name;
 }               t_stack;
 
-typedef struct s_stratigie
+typedef struct s_strategy
 {
     bool adaptive;
     bool simple;
     bool medium;
     bool complex;
-}               t_stratigie;
+}               t_strategy;
+
+typedef struct s_bench
+{
+	bool	check;
+	int	disorder;
+	int	total;
+	int	ops[11];
+}				t_bench;
+
 typedef struct s_stacks
 {
-    t_stack *a;
-    t_stack *b;
-    t_stratigie *stratigie;
-    bool    bench;
+    t_stack	*a;
+    t_stack	*b;
+    t_strategy	*strategy;
+    t_bench	*bench;
 }               t_stacks;
 
 //operations
