@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:20:22 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/08 10:24:46 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:02:00 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,5 +33,5 @@ int	strcmp(const char *s1, const char *s2)
 	i = 0;
 	while (s1[i] && s2[i] && s1[i] == s2[i])
 		i++;
-	return ((unsigned char)s1 - (unsigned char)s2);
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
