@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/08 10:19:35 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:46:22 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int ft_atoi(const char *nptr)
 	size_t	result;
 
 	if (!nptr)
-		return (NULL);
+		return (0);
 	i = 0;
 	result = 0;
 	while (nptr[i] == ' ' || nptr[i] >= 9 && nptr[i] <= 13)
