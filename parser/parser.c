@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/23 14:02:27 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:02:53 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,35 +80,35 @@ int     ft_isdigit(char *arg, t_stacks *stacks)
 }
 int  ft_isflag(char *flag, t_stacks *stacks)
 {
-    if(stacks->stratigie->simple || stacks->stratigie->medium || stacks->stratigie->complex)
+    if(stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex)
             return 0;
     else if (!strcmp(flag, "--simple"))
     {
-        stacks->stratigie->simple = true;
+        stacks->strategy->simple = true;
         return 1;
     }
     else if (!strcmp(flag, "--medium"))
     {
-        stacks->stratigie->medium = true;
+        stacks->strategy->medium = true;
         return 1;
     }
     else if (!strcmp(flag, "--complex"))
     {
-        stacks->stratigie->complex = true;
+        stacks->strategy->complex = true;
         return 1;
     }
     else if (!strcmp(flag, "--bench"))
     {
-        if(stacks->bench)//fix add : add a ft_is_mode
+        if(!stacks || !stacks->bench || stacks->bench->check)//fix add : add a ft_is_mode
             return 0;
-        stacks->bench = true;
+        stacks->bench->check = true;
         return 1;
     }
     else if (!strcmp(flag, "--adaptive"))
     {
-        if(stacks->stratigie->adaptive)//fix 
+        if(stacks->strategy->adaptive)//fix 
             return 0;
-        stacks->stratigie->adaptive = true;
+        stacks->strategy->adaptive = true;
         return 1;
     }
     return 0;
