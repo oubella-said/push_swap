@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:13:47 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/08 11:32:30 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:41:17 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,22 +24,22 @@ static void    ft_swap(t_stack *stack)
     ft_add_front(stack, second);
 }
 
-void sa(t_stacks *a)
+void sa(t_stacks *stacks)
 {
-    if (!a || a->size < 2)
+    if (!stacks || !stacks->a || stacks ->a->size < 2)
         return ;
-    ft_swap(a);
+    ft_swap(stacks->a);
 }
 
-void sa(t_stacks *b)
+void sb(t_stacks *stacks)
 {
-    if (!b || b->size < 2)
+    if (!stacks || !stacks->b || stacks ->b->size < 2)
         return ;
-    ft_swap(b);
+    ft_swap(stacks->b);
 }
 
-void ss(t_stack *a, t_stack *b)
+void ss(t_stacks *stacks)
 {
-    sa(a);
-    sb(b);
+    sa(stacks);
+    sb(stacks);
 }
