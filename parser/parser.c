@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 18:33:47 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:35:11 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,6 +161,8 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
+    
+    //ggprint(stacks);
 	ft_manage_modes(stacks);
     //ggprint(stacks); // function print the number;
     return 1;
