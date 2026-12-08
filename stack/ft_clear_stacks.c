@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_clear_stacks.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:32:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/07 19:00:19 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:21:33 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,6 @@ void    ft_clear_stacks(t_stacks *stacks)
 {
     ft_clear_stack(&(stacks->a));
     ft_clear_stack(&(stacks->b));
-    free(stacks->stratigie);
+    free(stacks->strategy);
     free(stacks);
 }

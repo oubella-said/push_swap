@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 17:26:33 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:33:36 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,35 +80,35 @@ int     ft_isdigit(char *arg, t_stacks *stacks)
 
 int  ft_isflag(char *flag, t_stacks *stacks)
 {
-    if(stacks->stratigie->simple || stacks->stratigie->medium || stacks->stratigie->complex)
-            return 0;
+    if(stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex)
+            return 0; // check stacks first than strategy;
     else if (!ft_strcmp(flag, "--simple"))
     {
-        stacks->stratigie->simple = true;
+        stacks->strategy->simple = true;
         return 1;
     }
     else if (!ft_strcmp(flag, "--medium"))
     {
-        stacks->stratigie->medium = true;
+        stacks->strategy->medium = true;
         return 1;
     }
     else if (!ft_strcmp(flag, "--complex"))
     {
-        stacks->stratigie->complex = true;
+        stacks->strategy->complex = true;
         return 1;
     }
     else if (!ft_strcmp(flag, "--bench"))
     {
-        if(stacks->bench)//fix add : add a ft_is_mode
+        if(!stacks || !stacks->bench || stacks->bench->check)//fix add : add a ft_is_mode
             return 0;
-        stacks->bench = true;
+        stacks->bench->check = true;
         return 1;
     }
     else if (!ft_strcmp(flag, "--adaptive"))
     {
-        if(stacks->stratigie->adaptive)//fix 
+        if(stacks->strategy->adaptive)//fix 
             return 0;
-        stacks->stratigie->adaptive = true;
+        stacks->strategy->adaptive = true;
         return 1;
     }
     return 0;
@@ -125,14 +125,32 @@ void ggprint(t_stacks *stacks)
         tmp = tmp->next;
         i++;
     }
-}   
+}
+
 int  ft_manage_input(int argc, char *argv[])    
 {
     int  i;
-    
-    t_stacks *stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
+	t_stack *a;
+	t_stack *b;
+	t_stacks	*stacks;
+
+	a = ft_create_stack('a');
+	b = ft_create_stack('b');
+	if (!a || !b)
+	{
+		if (a)
+			ft_clear_stack(&a);
+		if (b)
+			ft_clear_stack(&b);
+		return (0);
+	}
+    stacks = ft_create_stacks(a, b);
     if (!stacks)
-        return 0;
+	{
+		ft_clear_stack(&a);
+		ft_clear_stack(&b);
+        return (0);
+	}
     i = 1;
     while (i < argc)
     {
@@ -143,7 +161,8 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
-    ggprint(stacks);
+	ft_manage_modes(stacks);
+    //ggprint(stacks); // function print the number;
     return 1;
 }
 
