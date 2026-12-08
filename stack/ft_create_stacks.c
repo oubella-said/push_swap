@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:51:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 15:08:57 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:49:35 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,10 @@ t_strategy	*ft_create_strategy(void)
 
 t_stacks *ft_create_stacks(t_stack *a, t_stack *b)
 {
-    
     t_stacks *stacks;
 	t_strategy *strategy;
 	t_bench	*bench;
+	
 	stacks = malloc(sizeof(t_stacks));
 	if (!stacks)
 		return (NULL);
