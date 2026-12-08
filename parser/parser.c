@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 12:07:13 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:26:33 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int ft_feed_stack(char *arg,t_stacks *stacks)
     if (!stacks->a->node)
     {    
         ft_add_front(stacks->a, ft_create_node(number));
+        //printf("%d", number);
         return 1;
     }
     while(i < stacks->a->size)
@@ -34,6 +35,8 @@ int ft_feed_stack(char *arg,t_stacks *stacks)
         i++;
     }
     ft_add_back(stacks->a, ft_create_node(number));
+    //printf("%d", number);
+    
     return 1;
 }
 
@@ -140,7 +143,7 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
-    ggprint(stacks); // function print the number;
+    ggprint(stacks);
     return 1;
 }
 
