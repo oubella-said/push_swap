@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/07 21:19:39 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/07 23:12:45 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int ft_feed_stack(char *arg,t_stacks *stacks)
             return 0;
         i++;
     }
-    ft_add_front(stacks->a, ft_create_node(number));
+    ft_add_back(stacks->a, ft_create_node(number));
     return 1;
 }
 
@@ -44,8 +44,6 @@ int ft_manage_splits(char *arg, int *space, t_stacks *stacks)
     char **args;
     int i;
     
-    //if (!args || !*args)
-    //    return 0;
     if (!space)
         if (!ft_feed_stack(arg, stacks))
             return (0);
@@ -128,7 +126,6 @@ void ggprint(t_stacks *stacks)
 int  ft_manage_input(int argc, char *argv[])    
 {
     int  i;
-    int j = 0;//
     
     t_stacks *stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
     if (!stacks)
@@ -143,6 +140,7 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
+    //ggprint(stacks);
     return 1;
 }
 int     main(int argc, char *argv[])
