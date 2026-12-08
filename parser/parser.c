@@ -1,0 +1,152 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parser.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
+/*   Updated: 2026/12/08 11:25:11 by mgougriz         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/*
+the function that would take the output from
+the usre and feed it to teh outher functions
+*/
+#include "../push_swap.h"
+
+int ft_feed_stack(char *arg,t_stacks *stacks)
+{
+    int number;
+    int i = 0;
+    number = ft_atoi(arg);//u should add the cheak if the numbre is more than the integer 
+    if (!stacks->a->node)
+    {    
+        ft_add_front(stacks->a, ft_create_node(number));
+        return 1;
+    }
+    while(i < stacks->a->size)
+    {
+        
+        if (stacks->a->node->num == number)
+            return 0;
+        i++;
+    }
+    ft_add_back(stacks->a, ft_create_node(number));
+    return 1;
+}
+
+int ft_manage_splits(char *arg, int *space, t_stacks *stacks)
+{
+    char **args;
+    int i;
+    
+    if (!space)
+        if (!ft_feed_stack(arg, stacks))
+            return (0);
+    i = 0;
+    args = ft_split(arg, ' ');
+    while(args[i])
+    {
+        if (!ft_feed_stack(args[i], stacks))
+            return 0;
+        i++;
+    }
+    return 1;
+}
+
+int     ft_isdigit(char *arg, t_stacks *stacks)
+{
+    int space = 0;
+    size_t i = 0;
+    
+    if (!arg)
+        return (0);
+    while(arg[i])
+    {
+        if (!(arg[i] >= '0' && arg[i] <= '9') && (arg[i] != 32) && (arg[i] != '-') )   
+            return(0);
+        i++;
+        space++;
+    }
+    if (!ft_manage_splits(arg, &space, stacks))
+        return 0;
+    return (1);
+}
+
+int  ft_isflag(char *flag, t_stacks *stacks)
+{
+    if(stacks->stratigie->simple || stacks->stratigie->medium || stacks->stratigie->complex)
+            return 0;
+    else if (!ft_strcmp(flag, "--simple"))
+    {
+        stacks->stratigie->simple = true;
+        return 1;
+    }
+    else if (!ft_strcmp(flag, "--medium"))
+    {
+        stacks->stratigie->medium = true;
+        return 1;
+    }
+    else if (!ft_strcmp(flag, "--complex"))
+    {
+        stacks->stratigie->complex = true;
+        return 1;
+    }
+    else if (!ft_strcmp(flag, "--bench"))
+    {
+        if(stacks->bench)//fix add : add a ft_is_mode
+            return 0;
+        stacks->bench = true;
+        return 1;
+    }
+    else if (!ft_strcmp(flag, "--adaptive"))
+    {
+        if(stacks->stratigie->adaptive)//fix 
+            return 0;
+        stacks->stratigie->adaptive = true;
+        return 1;
+    }
+    return 0;
+}
+void ggprint(t_stacks *stacks)
+{
+    t_node  *tmp = stacks->a->node;
+    int i;
+
+    i = 0;
+    while (i < stacks->a->size)
+    {
+        printf("%d", tmp->num);
+        tmp = tmp->next;
+        i++;
+    }
+}   
+int  ft_manage_input(int argc, char *argv[])    
+{
+    int  i;
+    
+    t_stacks *stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
+    if (!stacks)
+        return 0;
+    i = 1;
+    while (i < argc)
+    {
+        if(!ft_isdigit(argv[i], stacks) && !ft_isflag(argv[i], stacks))
+        {
+            ft_clear_stacks(stacks);
+            return 0;
+        }
+        i++;
+    }
+    //ggprint(stacks);
+    return 1;
+}
+
+int     main(int argc, char *argv[])
+{
+    if (argc <= 1)
+        return (0);
+    ft_manage_input(argc, argv);
+}

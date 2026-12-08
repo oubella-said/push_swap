@@ -4,7 +4,7 @@
 
 int main()
 {
-////////////////////////////////////////////////////
+/*///////////////////////////////////////////////////
     t_node *head_b = malloc(sizeof(t_node));
     t_node *bb = malloc(sizeof(t_node));
     t_node *cc = malloc(sizeof(t_node));
@@ -64,5 +64,8 @@ int main()
     printf("%d", B->node->num);
     ft_clear_stack(&a);
     ft_clear_stack(&B);
+    */
+    t_stacks *stacks = ft_create_stacks('a', 'b');
+    ft_clear_stacks(stacks);
 
 }

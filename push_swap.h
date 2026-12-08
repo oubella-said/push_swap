@@ -1,8 +1,10 @@
 #ifndef PUSH_SWAP_H
 #define PUSH_SWAP_H
 
-#include "stdlib.h"
+#include <stdlib.h>
 #include <stdio.h>
+# include <stdbool.h>
+
 typedef struct s_node
 {
     int num;
@@ -19,13 +21,33 @@ typedef struct s_stack
     char name;
 }               t_stack;
 
+typedef struct s_stratigie
+{
+    bool adaptive;
+    bool simple;
+    bool medium;
+    bool complex;
+}               t_stratigie;
+typedef struct s_stacks
+{
+    t_stack *a;
+    t_stack *b;
+    t_stratigie *stratigie;
+    bool    bench;
+}               t_stacks;
 
 //operations
-void sa(t_stack *a);
-void sb(t_stack *b);
-void ss(t_stack *a, t_stack *b);
+void sa(t_stacks *stacks);
+void sb(t_stacks *stacks);
+void ss(t_stacks *stacks);
 void pa(t_stack *a, t_stack *b);
-
+void pa(t_stack *a, t_stack *b);
+void ra(t_stacks *stacks);
+void rb(t_stacks *stacks);
+void rr(t_stacks *stacks);
+void rra(t_stacks *stacks);
+void rrb(t_stacks *stacks);
+void rrr(t_stacks *stacks);
 
 //node operation
 t_node  *ft_create_node(int num);
@@ -37,5 +59,16 @@ t_node  *ft_pop_front(t_stack *stack);
 t_node  *ft_pop_back(t_stack *stack);
 t_stack *ft_create_stack(char name);
 void    ft_clear_stack(t_stack **stack);
+
+//stacks operations
+void    ft_clear_stacks(t_stacks *stacks);
+t_stacks *ft_create_stacks(t_stack *a, t_stack *b);
+
+//utils functions
+char	**ft_split(char const *s, char c);
+int	ft_atoi(const char *nptr);
+size_t ft_strlcpy(char *dest, const char *src, size_t size);
+int	ft_strcmp(const char *s1, const char *s2);
+size_t	ft_strlen(const char *s);
 
 #endif
