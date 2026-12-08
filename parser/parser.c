@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/07 23:12:45 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:02:09 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,7 +140,7 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
-    //ggprint(stacks);
+    ggprint(stacks); // function print the number;
     return 1;
 }
 int     main(int argc, char *argv[])
