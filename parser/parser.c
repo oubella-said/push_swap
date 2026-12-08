@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 16:22:31 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:17:27 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ int     ft_isdigit(char *arg, t_stacks *stacks)
 int  ft_isflag(char *flag, t_stacks *stacks)
 {
     if(stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex)
-            return 0;
+            return 0; // check stacks first than strategy;
     else if (!ft_strcmp(flag, "--simple"))
     {
         stacks->strategy->simple = true;
@@ -124,22 +124,6 @@ void ggprint(t_stacks *stacks)
     }
 }
 
-void	ft_sort_argv(int argc, char **argv)
-{
-	int i;
-	int	j;
-
-	i = 1;
-	j = 1;
-	while (i < argc)
-    {
-        if(!ft_isflag(argv[i]))
-        {
-            ft_swap_str(argv[i], );
-        }
-        i++;
-    }
-}
 int  ft_manage_input(int argc, char *argv[])    
 {
     int  i;
@@ -164,7 +148,6 @@ int  ft_manage_input(int argc, char *argv[])
 		ft_clear_stack(&b);
         return (0);
 	}
-	ft_sort_argv(int argc, char **argv);
     i = 1;
     while (i < argc)
     {
@@ -175,7 +158,8 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
-    ggprint(stacks); // function print the number;
+	ft_manage_modes(stacks);
+    //ggprint(stacks); // function print the number;
     return 1;
 }
 
