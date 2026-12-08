@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 14:04:29 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:22:31 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,14 +122,49 @@ void ggprint(t_stacks *stacks)
         tmp = tmp->next;
         i++;
     }
-}   
+}
+
+void	ft_sort_argv(int argc, char **argv)
+{
+	int i;
+	int	j;
+
+	i = 1;
+	j = 1;
+	while (i < argc)
+    {
+        if(!ft_isflag(argv[i]))
+        {
+            ft_swap_str(argv[i], );
+        }
+        i++;
+    }
+}
 int  ft_manage_input(int argc, char *argv[])    
 {
     int  i;
-    
-    t_stacks *stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
+	t_stack *a;
+	t_stack *b;
+	t_stacks	*stacks;
+
+	a = ft_create_stack('a');
+	b = ft_create_stack('b');
+	if (!a || !b)
+	{
+		if (a)
+			ft_clear_stack(&a);
+		if (b)
+			ft_clear_stack(&b);
+		return (0);
+	}
+    stacks = ft_create_stacks(a, b);
     if (!stacks)
-        return 0;
+	{
+		ft_clear_stack(&a);
+		ft_clear_stack(&b);
+        return (0);
+	}
+	ft_sort_argv(int argc, char **argv);
     i = 1;
     while (i < argc)
     {
