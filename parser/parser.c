@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/23 14:03:04 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:03:14 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,22 +127,6 @@ void ggprint(t_stacks *stacks)
     }
 }
 
-void	ft_sort_argv(int argc, char **argv)
-{
-	int i;
-	int	j;
-
-	i = 1;
-	j = 1;
-	while (i < argc)
-    {
-        if(!ft_isflag(argv[i]))
-        {
-            ft_swap_str(argv[i], );
-        }
-        i++;
-    }
-}
 int  ft_manage_input(int argc, char *argv[])    
 {
     int  i;
@@ -167,7 +151,6 @@ int  ft_manage_input(int argc, char *argv[])
 		ft_clear_stack(&b);
         return (0);
 	}
-	ft_sort_argv(int argc, char **argv);
     i = 1;
     while (i < argc)
     {
