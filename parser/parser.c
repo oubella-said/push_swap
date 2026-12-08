@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 11:25:11 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:07:13 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,7 +140,7 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
-    //ggprint(stacks);
+    ggprint(stacks); // function print the number;
     return 1;
 }
 
