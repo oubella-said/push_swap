@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 17:33:36 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:33:47 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,7 +157,7 @@ int  ft_manage_input(int argc, char *argv[])
         if(!ft_isdigit(argv[i], stacks) && !ft_isflag(argv[i], stacks))
         {
             ft_clear_stacks(stacks);
-            return 0;
+            return 0;//fix the eroor handling
         }
         i++;
     }
