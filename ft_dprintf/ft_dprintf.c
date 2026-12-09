@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:38:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/09 17:05:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:12:07 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_dprintf.h"
 
 static int	ft_is_in_set(const char *s, char c)
 {

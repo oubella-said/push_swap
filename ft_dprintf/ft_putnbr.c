@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:40:33 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/09 17:06:31 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:12:22 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_dprintf.h"
 
 int	ft_putnbr(int fd, int n)
 {

@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:13:38 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/09 16:55:23 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:12:19 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_dprintf.h"
 
 static int	ft_putnbr_recursive(int fd, unsigned int n,
 			unsigned int size, const char *base)

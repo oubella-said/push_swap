@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder.c                                         :+:      :+:    :+:   */
+/*   ft_disorder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/08 20:54:15 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:09:06 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include"push_swap.h"
+#include"../push_swap.h"
 
 // fonction to calcule disorder it Pseudocode in pdf
 static int	ft_get(t_stack *stack, int index)
@@ -26,12 +26,12 @@ static int	ft_get(t_stack *stack, int index)
 	return (node->num);
 }
 
-double ft_compute_disorder(t_stack *stack)
+double	ft_compute_disorder(t_stack *stack)
 {
-    int mistakes;
-    int total_pairs;
-    int	i;
-    int j;
+	int	mistakes;
+	int	total_pairs;
+	int	i;
+	int	j;
 
     if (!stack || stack->size < 2)
         return (0);

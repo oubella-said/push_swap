@@ -1,7 +1,7 @@
 NAME = libftprintf.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRC = ft_printf.c \
+SRC = ft_dprintf.c \
 		ft_putchar.c \
 		ft_putnbr_base.c \
 		ft_putptr.c \
@@ -11,7 +11,7 @@ SRC = ft_printf.c \
 OBJS = $(SRC:%.c=%.o)
 AR = ar
 ARFLAGS = rcs
-HEADER = ft_printf.h
+HEADER = ft_dprintf.h
 
 all: ${NAME}
 

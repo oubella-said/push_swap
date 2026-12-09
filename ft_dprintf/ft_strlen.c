@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 13:58:03 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/11/12 17:18:54 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:12:31 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_dprintf.h"
 
 size_t	ft_strlen(const char *str)
 {

@@ -5,6 +5,7 @@
 # include <limits.h>
 # include <stdio.h>
 # include <stdbool.h>
+# include "fd_dprintf.h"
 
 typedef struct s_node
 {
