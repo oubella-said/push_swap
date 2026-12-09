@@ -49,7 +49,7 @@ typedef struct s_strategy
 typedef struct s_bench
 {
 	bool	check;
-	int	disorder;
+	double	disorder;
 	char *stategy;
 	char *complexity;
 	int	total;
@@ -98,5 +98,9 @@ int	ft_atoi(const char *nptr);
 size_t ft_strlcpy(char *dest, const char *src, size_t size);
 int	ft_strcmp(const char *s1, const char *s2);
 size_t	ft_strlen(const char *s);
+
+//benchmark
+void	ft_benchmark(t_bench *bench);
+void	ft_printdisorder(double disorder);
 
 #endif
