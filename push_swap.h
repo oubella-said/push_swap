@@ -50,6 +50,8 @@ typedef struct s_bench
 {
 	bool	check;
 	int	disorder;
+	char *stategy;
+	char *complexity;
 	int	total;
 	int	ops[11];
 }				t_bench;
