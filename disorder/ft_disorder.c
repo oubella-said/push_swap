@@ -3,39 +3,52 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/03 14:10:59 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:54:15 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include"push_swap.h"
 
 // fonction to calcule disorder it Pseudocode in pdf
+static int	ft_get(t_stack *stack, int index)
+{
+	t_node	*node;
+
+	node = stack->node;
+	while (index > 0)
+	{
+		node = node->next;
+		index--;
+	}
+	return (node->num);
+}
+
 double ft_compute_disorder(t_stack *stack)
 {
     int mistakes;
     int total_pairs;
-    t_node  *tmp1;
-    t_node  *tmp2;
+    int	i;
+    int j;
 
     if (!stack || stack->size < 2)
         return (0);
     mistakes = 0;
     total_pairs = 0;
-    tmp1 = stack->node;
-    while(tmp1)
+    i = 0;
+    while(i < stack->size)
     {
-        tmp2 = tmp1->next;
-        while(tmp2)
+        j = i + 1;
+        while(j < stack->size)
         {
             total_pairs += 1;
-            if (tmp1->num > tmp2->num)
+            if (ft_get(stck, i) > ft_get(stack, j))
                 mistakes += 1;
-            tmp2 = tmp2->next;
+            j++;
         }
-        tmp1 = tmp1->next;
+        i++;
     }
     return ((double)mistakes / (double)total_pairs);
 }

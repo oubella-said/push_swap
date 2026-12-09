@@ -15,6 +15,21 @@ typedef struct s_node
     struct s_node *prev;
 }               t_node;
 
+typedef	enum s_op
+{
+	op_sa,
+	op_sb,
+	op_ss,
+	op_pa,
+	op_pb,
+	op_ra,
+	op_rb,
+	op_rr,
+	op_rra,
+	op_rrb,
+	op_rrr
+}			t_op;
+
 typedef struct s_stack
 {
     t_node *node;
