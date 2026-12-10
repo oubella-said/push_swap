@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printdisorder.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:58:03 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/09 18:37:45 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:46:43 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,3 @@ void	ft_printdisorder(double disorder)
 	ft_dprintf(2, "%d%%", num % 100); // while print 6 and %
 }
 // u need to be 49.56 know it just 4956 because of int it will remove .56;
-
-5665
-5
