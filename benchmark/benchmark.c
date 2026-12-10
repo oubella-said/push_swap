@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:55:09 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/09 18:39:01 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:41:45 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	ft_benchmark(t_bench *bench)
 {
 	if (!bench)
-		return;
+		return ;
 	ft_printdisorder(bench->disorder)
 	ft_dprintf(2, "[bench] strategy: %s %s\n", bench->strategy, bench->complexity);
 	ft_dprintf(2, "[bench] total_ops: %d\n", bench->total);
