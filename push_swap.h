@@ -5,6 +5,7 @@
 # include <limits.h>
 # include <stdio.h>
 # include <stdbool.h>
+# include "fd_dprintf.h"
 
 typedef struct s_node
 {
@@ -48,7 +49,9 @@ typedef struct s_strategy
 typedef struct s_bench
 {
 	bool	check;
-	int	disorder;
+	double	disorder;
+	char *stategy;
+	char *complexity;
 	int	total;
 	int	ops[11];
 }				t_bench;
@@ -102,5 +105,9 @@ int     ft_isdigit(char *arg, t_stacks *stacks);
 int ft_ismode(char *mode, t_stacks *stacks);
 int  ft_isflag(char *flag, t_stacks *stacks);
 int  ft_manage_input(int argc, char *argv[]);
+
+//benchmark
+void	ft_benchmark(t_bench *bench);
+void	ft_printdisorder(double disorder);
 
 #endif

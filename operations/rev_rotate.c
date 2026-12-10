@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:27:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 11:23:59 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:33:04 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ void rra(t_stacks *stacks)
         return ;
     t_node *tmp = ft_pop_back(stacks->a);
     ft_add_front(stacks->a, tmp);
+	stacks->bench->ops[op_rra]++;
+	ft_dprintf(1, "rra\n");
 }
 
 void rrb(t_stacks *stacks)
@@ -26,10 +28,14 @@ void rrb(t_stacks *stacks)
         return ;
     t_node *tmp = ft_pop_back(stacks->b);
     ft_add_front(stacks->b, tmp);
+	stacks->bench->ops[op_rrb]++;
+	ft_dprintf(1, "rrb\n");
 }
 
 void rrr(t_stacks *stacks)
 {
     rra(stacks);
     rrb(stacks);
+	stacks->bench->ops[op_rrr]++;
+	ft_dprintf(1, "rrr\n");
 }
