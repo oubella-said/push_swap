@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 18:35:31 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/10 14:01:10 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,28 +15,29 @@ the function that would take the output from
 the usre and feed it to teh outher functions
 */
 #include "../push_swap.h"
+#include "unistd.h"
 
 int ft_feed_stack(char *arg,t_stacks *stacks)
 {
     int number;
-    int i = 0;
-    number = ft_atoi(arg);//u should add the cheak if the numbre is more than the integer 
+    int i;
+    
+    i = 0;
+    number = ft_atoi(arg);// 44-5
+    if (number == 0 && ft_strcmp(arg, "0"))
+        return 0;
     if (!stacks->a->node)
     {    
         ft_add_front(stacks->a, ft_create_node(number));
-        //printf("%d", number);
         return 1;
     }
     while(i < stacks->a->size)
     {
-        
         if (stacks->a->node->num == number)
             return 0;
         i++;
     }
     ft_add_back(stacks->a, ft_create_node(number));
-    //printf("%d", number);
-    
     return 1;
 }
 
@@ -59,60 +60,6 @@ int ft_manage_splits(char *arg, int *space, t_stacks *stacks)
     return 1;
 }
 
-int     ft_isdigit(char *arg, t_stacks *stacks)
-{
-    int space = 0;
-    size_t i = 0;
-    
-    if (!arg)
-        return (0);
-    while(arg[i])
-    {
-        if (!(arg[i] >= '0' && arg[i] <= '9') && (arg[i] != 32) && (arg[i] != '-') )   
-            return(0);
-        i++;
-        space++;
-    }
-    if (!ft_manage_splits(arg, &space, stacks))
-        return 0;
-    return (1);
-}
-
-int  ft_isflag(char *flag, t_stacks *stacks)
-{
-    if(stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex)
-            return 0; // check stacks first than strategy;
-    else if (!ft_strcmp(flag, "--simple"))
-    {
-        stacks->strategy->simple = true;
-        return 1;
-    }
-    else if (!ft_strcmp(flag, "--medium"))
-    {
-        stacks->strategy->medium = true;
-        return 1;
-    }
-    else if (!ft_strcmp(flag, "--complex"))
-    {
-        stacks->strategy->complex = true;
-        return 1;
-    }
-    else if (!ft_strcmp(flag, "--bench"))
-    {
-        if(!stacks || !stacks->bench || stacks->bench->check)//fix add : add a ft_is_mode
-            return 0;
-        stacks->bench->check = true;
-        return 1;
-    }
-    else if (!ft_strcmp(flag, "--adaptive"))
-    {
-        if(stacks->strategy->adaptive)//fix 
-            return 0;
-        stacks->strategy->adaptive = true;
-        return 1;
-    }
-    return 0;
-}
 void ggprint(t_stacks *stacks)
 {
     t_node  *tmp = stacks->a->node;
@@ -122,6 +69,7 @@ void ggprint(t_stacks *stacks)
     while (i < stacks->a->size)
     {
         printf("%d", tmp->num);
+        printf("  ");
         tmp = tmp->next;
         i++;
     }
@@ -149,28 +97,34 @@ int  ft_manage_input(int argc, char *argv[])
 	{
 		ft_clear_stack(&a);
 		ft_clear_stack(&b);
-        return (0);
+        return (0); 
 	}
     i = 1;
     while (i < argc)
     {
-        if(!ft_isdigit(argv[i], stacks) && !ft_isflag(argv[i], stacks))
+        if(!ft_isdigit(argv[i], stacks) && !ft_isflag(argv[i], stacks) && !ft_ismode(argv[i], stacks))
         {
             ft_clear_stacks(stacks);
-            return 0;//fix the eroor handling
+            return 0;
         }
         i++;
     }
     
-    //ggprint(stacks);
-	ft_manage_modes(stacks);
-    //ggprint(stacks); // function print the number;
+	//ft_manage_modes(stacks);
+    ggprint(stacks); // function print the number;
     return 1;
 }
 
 int     main(int argc, char *argv[])
 {
     if (argc <= 1)
+    {
+        write(2,"Error\n", 6);
         return (0);
-    ft_manage_input(argc, argv);
+    }
+    if (ft_manage_input(argc, argv) == 0)
+    {
+        write(2, "Error\n", 6);
+        return 0;
+    }
 }

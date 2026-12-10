@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/08 11:46:22 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/10 14:12:45 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,10 +42,10 @@ int ft_atoi(const char *nptr)
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		result = result * 10 + nptr[i] - '0';
-		if (result > LONG_MAX && sign == -1)
+		if (result > INT_MAX && sign == -1)
 			return (0);
-		else if (result > LONG_MAX && sign == 1)
-			return (-1);
+		else if (result > INT_MAX && sign == 1)
+			return (0);
 		i++;
 	}
 	return ((int)(result * sign));
