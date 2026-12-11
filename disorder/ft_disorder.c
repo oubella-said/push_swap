@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/10 17:16:04 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:38:28 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,5 +52,3 @@ double	ft_compute_disorder(t_stack *stack)
     }
     return ((double)mistakes / (double)total_pairs);
 }
-if (bensod )
-    

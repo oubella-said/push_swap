@@ -70,8 +70,7 @@ typedef struct s_stacks
 void sa(t_stacks *stacks);
 void sb(t_stacks *stacks);
 void ss(t_stacks *stacks);
-void pa(t_stack *a, t_stack *b);
-void pa(t_stack *a, t_stack *b);
+// void pa(t_stack *a, t_stack *b);
 void ra(t_stacks *stacks);
 void rb(t_stacks *stacks);
 void rr(t_stacks *stacks);
@@ -99,7 +98,6 @@ char	**ft_split(char const *s, char c);
 int	ft_atoi(const char *nptr);
 size_t ft_strlcpy(char *dest, const char *src, size_t size);
 int	ft_strcmp(const char *s1, const char *s2);
-size_t	ft_strlen(const char *s);
 //utils parser
 int ft_feed_stack(char *arg,t_stacks *stacks);
 int ft_manage_splits(char *arg, int *space, t_stacks *stacks);
@@ -107,6 +105,7 @@ int     ft_isdigit(char *arg, t_stacks *stacks);
 int ft_ismode(char *mode, t_stacks *stacks);
 int  ft_isflag(char *flag, t_stacks *stacks);
 int  ft_manage_input(int argc, char *argv[]);
+void	ft_manage_modes(t_stacks *stacks);
 
 //benchmark
 void	ft_benchmark(t_bench *bench);

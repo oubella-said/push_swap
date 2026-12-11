@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_stacks.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:51:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/08 17:12:57 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:46:23 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,14 +53,14 @@ t_stacks *ft_create_stacks(t_stack *a, t_stack *b)
 	t_bench	*bench;
 	
 	stacks = malloc(sizeof(t_stacks));
-	if (!stacks)
-		return (NULL);
-    stacks->a = a;
-    stacks->b = b;
     strategy = ft_create_strategy();
     bench = ft_create_bench();
-	if (!strategy || !bench)
+	if (!strategy||!bench||!stacks||!a ||!b)
 	{
+		if (a)
+			ft_clear_stack(&a);
+		if (b)
+			ft_clear_stack(&b);
 		if (strategy)
 			free(strategy);
 		if (bench)
@@ -68,6 +68,8 @@ t_stacks *ft_create_stacks(t_stack *a, t_stack *b)
 		free(stacks);
 		return (NULL);
 	}
+	stacks->a = a;
+    stacks->b = b;
 	stacks->strategy = strategy;
 	stacks->bench = bench;
     return (stacks);

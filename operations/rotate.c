@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:27:21 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/10 10:34:22 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/11 13:22:16 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,13 @@ void ra(t_stacks *stacks)
         return ;
     t_node *tmp = ft_pop_front(stacks->a);
     ft_add_back(stacks->a, tmp);
-	stacks->bench->ops[op_ra]++;
-	ft_dprintf(1, "ra\n");
+    if (stacks->bench->check)
+    {
+	    stacks->bench->ops[op_ra]++;
+        stacks->bench->total++;
+        return ;
+    }
+    ft_dprintf(1, "ra\n");
 }
 
 void rb(t_stacks *stacks)
@@ -28,14 +33,30 @@ void rb(t_stacks *stacks)
         return ;
     t_node *tmp = ft_pop_front(stacks->b);
     ft_add_back(stacks->b, tmp);
-	stacks->bench->ops[op_rb]++;
+	if (stacks->bench->check)
+    {
+	    stacks->bench->ops[op_rb]++;
+        stacks->bench->total++;
+        return ;
+    }
 	ft_dprintf(1, "rb\n");
 }
 
 void rr(t_stacks *stacks)
 {
-    ra(stacks);
-    rb(stacks);
-	stacks->bench->ops[op_rr]++;
+    t_node *tmp;
+    
+    if (!stacks || !stacks->b || !stacks->b->node|| !stacks->a|| !stacks->a->node)
+        return ;
+    tmp = ft_pop_front(stacks->a);
+    ft_add_back(stacks->a, tmp);
+    tmp = ft_pop_front(stacks->b);
+    ft_add_back(stacks->b, tmp);
+	if (stacks->bench->check)
+    {
+	    stacks->bench->ops[op_rr]++;
+        stacks->bench->total++;
+        return ;
+    }
 	ft_dprintf(1, "rr\n");
 }

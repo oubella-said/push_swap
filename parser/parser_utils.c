@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/10 17:14:27 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/11 13:42:53 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	ft_manage_modes(t_stacks *stacks)
 {
 	if (!stacks || !stacks->bench)
 		return ;
-	//calcule diorder
+	//calcule disorder
 	
 	//stratigie // complexity here 
 	//bench->stratigie && benche->complexit

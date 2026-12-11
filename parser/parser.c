@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/10 16:53:28 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:49:38 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ the usre and feed it to teh outher functions
 int ft_feed_stack(char *arg,t_stacks *stacks)
 {
     int number;
+    t_node *tmp;
     int i;
     
     i = 0;
@@ -31,11 +32,13 @@ int ft_feed_stack(char *arg,t_stacks *stacks)
         ft_add_front(stacks->a, ft_create_node(number));
         return 1;
     }
+    tmp = stacks->a->node;
     while(i < stacks->a->size)
     {
-        if (stacks->a->node->num == number)
+        if (tmp->num == number)
             return 0;
         i++;
+        tmp = tmp->next;
     }
     ft_add_back(stacks->a, ft_create_node(number));
     return 1;
@@ -78,27 +81,11 @@ void ggprint(t_stacks *stacks)
 int  ft_manage_input(int argc, char *argv[])    
 {
     int  i;
-	t_stack *a;
-	t_stack *b;
 	t_stacks	*stacks;
 
-	a = ft_create_stack('a');
-	b = ft_create_stack('b');
-	if (!a || !b)//add this cheak outside this function
-	{
-		if (a)
-			ft_clear_stack(&a);
-		if (b)
-			ft_clear_stack(&b);
-		return (0);
-	}
-    stacks = ft_create_stacks(a, b);
+    stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
     if (!stacks)
-	{
-		ft_clear_stack(&a);
-		ft_clear_stack(&b);
         return (0); 
-	}
     i = 1;
     while (i < argc)
     {
@@ -109,9 +96,8 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
-    
 	ft_manage_modes(stacks);
-    ggprint(stacks); // function print the number;
+    //ggprint(stacks); // function print the number;
     return 1;
 }
 
