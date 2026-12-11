@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/11 13:42:53 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:29:32 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,17 @@
 
 void	ft_manage_modes(t_stacks *stacks)
 {
-	if (!stacks || !stacks->bench)
+	if (!stacks)
 		return ;
-	//calcule disorder
-	
-	//stratigie // complexity here 
+    if (stacks->strategy->simple)
+        return ;//simple
+    if (stacks->strategy->complex)
+        return ;//complex
+    if (stacks->strategy->medium)
+        return ;//medium
+    if (stacks->strategy->adaptive)
+        return ;//adaptative
+     //stratigie // complexity here 
 	//bench->stratigie && benche->complexit
 	if (stacks->bench->check)
 		ft_benchmark(stacks->bench);
