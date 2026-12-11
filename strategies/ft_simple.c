@@ -22,8 +22,8 @@ void	ft_ins_sort(int *arr, int size)
 	}
 }
 
-// 
-void	bubble_sort(t_stacks *stacks)
+// bubble_sort
+void	ft_bubble_sort(t_stacks *stacks)
 {
 	int check;
 	int i;
@@ -49,5 +49,40 @@ void	bubble_sort(t_stacks *stacks)
 			j++;
 		}
 		i++;
+	}
+}
+
+int ft_find_the_little(t_stacks *stacks)
+{
+	int i;
+	int num;
+	t_node *tmp;
+	
+	tmp = stacks->a->node;
+	i = 0;
+	num = tmp->num;
+	while(i < stacks->a->size - 1)
+	{
+		if (tmp->num > tmp->next->num)
+		{
+			sa(stacks);
+			num = tmp->next->num;
+		}
+		tmp = tmp->next;
+		i++;
+	}
+	return (num);
+}
+
+void	ft_selection_sort(t_stacks *stacks)
+{
+	int num;
+	int i;
+
+	i = 0;
+	while (i < stacks->a->size - 1)
+	{
+		num = ft_find_the_little(stacks);
+		pb(num);
 	}
 }
