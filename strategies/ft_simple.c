@@ -23,30 +23,29 @@ void	ft_ins_sort(int *arr, int size)
 }
 
 // 
-void	bubble_sort(t_stack *stack)
+void	bubble_sort(t_stacks *stacks)
 {
 	int check;
 	int i;
 	int	j;
-	t_node	*tmp;
-	if(!stack ||!stack->node || stack->size < 2)
+
+	if(!stacks ||!stacks->a || stacks->a->size < 2)
 		return ;
 	check = 1;
 	i = 0;
-	while (check)
+	while (check && i < stacks->a->size - 1)
 	{
 		check = 0;
 		j = 0;
-		tmp = stack->node;
-		while (j < stack->size - 1 - i)
+		while (j < stacks->a->size)
 		{
-			if (tmp->num > tmp->next->num)
+			if (j < stacks->a->size - 1 - i
+				&& stacks->a->node->num > stacks->a->node->next->num)
 			{
-				sa(stack);
+				sa(stacks);
 				check = 1;
 			}
-			ra(stack);
-			tmp = stack->node;
+			ra(stacks);
 			j++;
 		}
 		i++;
