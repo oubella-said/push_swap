@@ -70,7 +70,8 @@ typedef struct s_stacks
 void sa(t_stacks *stacks);
 void sb(t_stacks *stacks);
 void ss(t_stacks *stacks);
-// void pa(t_stack *a, t_stack *b);
+void pa(t_stacks *stacks);
+void pb(t_stacks *stacks);
 void ra(t_stacks *stacks);
 void rb(t_stacks *stacks);
 void rr(t_stacks *stacks);
@@ -119,4 +120,7 @@ int		ft_putnbr(int fd, int n);
 int		ft_putnbr_base(int fd, unsigned int nbr, const char *base);
 int		ft_putptr(int fd, unsigned long ptr, char *base);
 int		ft_dprintf(int fd, const char *format, ...);
+
+//algo 
+void  ft_selection_sort(t_stacks *stacks);
 #endif
