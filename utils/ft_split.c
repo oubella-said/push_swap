@@ -99,3 +99,5 @@ char    **ft_split(const char *s, char c)
         return (NULL);
     return (arr);
 }
+
+//handle err here

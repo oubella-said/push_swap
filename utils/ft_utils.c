@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:20:22 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/10 22:24:49 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:11:38 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,3 +57,4 @@ size_t ft_strlcpy(char *dest, const char *src, size_t size)
 	dest[i] = '\0';
 	return (lensrc);
 }
+//handel err in all project
