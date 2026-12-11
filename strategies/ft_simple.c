@@ -63,11 +63,8 @@ int ft_find_the_little(t_stacks *stacks)
 	num = tmp->num;
 	while(i < stacks->a->size - 1)
 	{
-		if (tmp->num > tmp->next->num)
-		{
-			sa(stacks);
+		if (num > tmp->next->num)
 			num = tmp->next->num;
-		}
 		tmp = tmp->next;
 		i++;
 	}
@@ -77,12 +74,14 @@ int ft_find_the_little(t_stacks *stacks)
 void	ft_selection_sort(t_stacks *stacks)
 {
 	int num;
-	int i;
 
-	i = 0;
-	while (i < stacks->a->size - 1)
+	while (stacks->a->size > 0)
 	{
 		num = ft_find_the_little(stacks);
-		pb(num);
+		while (stacks->a->node->num != num)
+			ra(stacks);
+		pb(stacks);
 	}
+	while (stacks->b->size > 0)
+		pa(stacks);
 }
