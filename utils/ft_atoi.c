@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/11 21:09:13 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:03:17 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,33 +26,30 @@ static int ft_sign(char nptr, size_t *i)
 	return (sign);
 }
 
-int ft_atoi(const char *nptr, int *err)
+int ft_atoi(const char *nptr)
 {
 	size_t	i;
 	int		sign;
-	long	result;
+	size_t	result;
 
 	if (!nptr)
-	{
-		*err = 1;
 		return (0);
-	}
 	i = 0;
 	result = 0;
-	// while (nptr[i] == ' ' || nptr[i] >= 9 && nptr[i] <= 13)
-	// 	i++;
+	while (nptr[i] == ' ' || nptr[i] >= 9 && nptr[i] <= 13)
+		i++;
 	sign = ft_sign(nptr[i], &i);
-	if (!(nptr[i] >= '0' && nptr[i] <= '9'))
-		*err = 1;
-	while (nptr[i] >= '0' && nptr[i] <= '9' && !*err)
+	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		result = result * 10 + nptr[i] - '0';
-		if (result * sign > INT_MAX || result * sign < INT_MIN)
-			*err = 1;
+		if (result > INT_MAX && sign == -1)
+			return (0) ;		
+		if (result > INT_MAX && sign == 1)
+			return (0) ;
 		i++;
 	}
-	if (nptr[i])
-		*err = 1;
+	// if (nptr[i])
+	// 	*err = 1;
 	return ((int)(result * sign));
 }
 //problem 
