@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:13:47 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/11 13:41:33 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:59:57 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void    ft_swap(t_stack *stack)
     t_node  *first;
     t_node  *second;
     
-    if(!stack || stack->size <= 2)
+    if(!stack || stack->size < 2)
         return ;
     first = ft_pop_front(stack);
     second = ft_pop_front(stack);
@@ -27,7 +27,7 @@ static void    ft_swap(t_stack *stack)
 
 void sa(t_stacks *stacks)
 {
-    if (!stacks || !stacks->a || stacks ->a->size <= 2)
+    if (!stacks || !stacks->a || stacks ->a->size < 2)
         return ;
     ft_swap(stacks->a);
     if (stacks->bench->check)
@@ -41,7 +41,7 @@ void sa(t_stacks *stacks)
 
 void sb(t_stacks *stacks)
 {
-    if (!stacks || !stacks->b || stacks ->b->size <= 2)
+    if (!stacks || !stacks->b || stacks ->b->size < 2)
         return ;
     ft_swap(stacks->b);
     if (stacks->bench->check)

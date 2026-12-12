@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:25:52 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/11 11:59:51 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/12 01:16:08 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ void pa(t_stacks *stacks)
     {
         stacks->bench->ops[op_pa]++;
         stacks->bench->total++;
+        return ;
     }
     ft_dprintf(1, "pa\n");
 }
@@ -34,6 +35,7 @@ void pb(t_stacks *stacks)
     {
         stacks->bench->total++;
         stacks->bench->ops[op_pb]++;
+        return ;
     }
 	ft_dprintf(1, "pb\n");
 }

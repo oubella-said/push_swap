@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/11 16:29:32 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:36:41 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_manage_modes(t_stacks *stacks)
 	if (!stacks)
 		return ;
     if (stacks->strategy->simple)
-        return ;//simple
+        ft_selection_sort(stacks);
     if (stacks->strategy->complex)
         return ;//complex
     if (stacks->strategy->medium)
