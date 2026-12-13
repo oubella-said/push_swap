@@ -52,3 +52,5 @@ double	ft_compute_disorder(t_stack *stack)
     }
     return ((double)mistakes / (double)total_pairs);
 }
+
+// check if we need to use 3 of while
