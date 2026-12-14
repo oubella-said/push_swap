@@ -4,12 +4,12 @@ int ft_sqrt(int n)
 {
     int i;
 
-    i = 0;
+    i = 1;
     if (n == 0)
         return (1);
-    while (i * i <= n)
+    while (i <= n / i)
     {
-        if (i * i == n)
+        if (i == n / i)
             return (i);
         i++;
     }

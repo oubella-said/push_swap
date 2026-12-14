@@ -97,6 +97,8 @@ t_stacks *ft_create_stacks(t_stack *a, t_stack *b);
 //utils functions
 char	**ft_split(char const *s, char c);
 int	ft_atoi(const char *nptr);
+int ft_sqrt(int n);
+void ranking(t_stacks *stacks);
 size_t ft_strlcpy(char *dest, const char *src, size_t size);
 int	ft_strcmp(const char *s1, const char *s2);
 //utils parser
@@ -123,4 +125,5 @@ int		ft_dprintf(int fd, const char *format, ...);
 
 //algo 
 void  ft_selection_sort(t_stacks *stacks);
+void    ft_chunk_based(t_stacks *stacks);
 #endif

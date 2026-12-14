@@ -16,7 +16,7 @@ void  ft_take_chunks(t_stacks *stacks, int chunk)
             if (stacks->a->node->rank < i * chunk)
             {
                 pb(stacks);
-				if (stacks->node->rank < medium)
+				if (stacks->b->node->rank < medium)
 					rb(stacks);
                 j++;
             }
@@ -34,7 +34,7 @@ int ft_position_rank(t_stacks *stacks)
 
 	i = 0;
 	tmp = stacks->b->node;
-	while (tmp->rank != num->b->size - 1)
+	while (tmp->rank != stacks->b->size - 1)
 	{
 		tmp = tmp->next;
 		i++;
