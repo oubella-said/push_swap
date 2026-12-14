@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/13 17:28:43 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:54:02 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	ft_manage_modes(t_stacks *stacks)
     if (stacks->strategy->complex)
         return ;//complex
     if (stacks->strategy->medium)
-        return ;//medium
+        ft_chunk_based(stacks);
     if (stacks->strategy->adaptive)
         return ;//adaptative
      //stratigie // complexity here 

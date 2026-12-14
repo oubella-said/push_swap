@@ -27,9 +27,25 @@ void  ft_take_chunks(t_stacks *stacks, int chunk)
     }
 }
 
+int ft_position_rank(t_stacks *stacks)
+{
+	t_node	*tmp;
+	int i;
+
+	i = 0;
+	tmp = stacks->b->node;
+	while (tmp->rank != num->b->size - 1)
+	{
+		tmp = tmp->next;
+		i++;
+	}
+	return (i);
+}
+
 void    ft_chunk_based(t_stacks *stacks)
 {
     int  chunk;
+	int position;
 
     if (!stacks || !stacks->a || stacks->a->size < 2)
         return ;
@@ -39,9 +55,15 @@ void    ft_chunk_based(t_stacks *stacks)
     ft_take_chunks(stacks, chunk);
     while (stacks->b->size > 0)
     {
-        if (stacks->b->node->rank == stacks->b->size - 1)
-            pa(stacks);
+		position = ft_position_rank(stacks);
+		if (position <= stacks->b->size / 2)
+        	while (stacks->b->node->rank != stacks->b->size - 1)
+            	rb(stacks);
         else
-            rb(stacks);
+		{
+			while (stacks->b->node->rank != stacks->b->size - 1)
+            	rrb(stacks);
+		}
+		pa(stacks);
     }
 }
