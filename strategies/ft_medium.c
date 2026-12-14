@@ -4,16 +4,20 @@ void  ft_take_chunks(t_stacks *stacks, int chunk)
 {
     int i;
     int j;
+	int medium;
 
     i = 1;
     while (stacks->a->size > 0)
     {
         j = 0;
+		medium = (i * chunk) - chunk / 2;
         while (j < chunk && stacks->a->size > 0)
         {
             if (stacks->a->node->rank < i * chunk)
             {
                 pb(stacks);
+				if (stacks->node->rank < medium)
+					rb(stacks);
                 j++;
             }
             else
