@@ -13,7 +13,7 @@ typedef struct s_node
 {
     int num;
     int index;
-    //int rank;
+    int rank;
     struct s_node *next;
     struct s_node *prev;
 }               t_node;
@@ -123,4 +123,8 @@ int		ft_dprintf(int fd, const char *format, ...);
 
 //simple
 void ft_selection_sort(t_stacks *stacks);
+//medium 
+void medium(t_stacks *stacks);
+//Ranking
+void ranking(t_stacks *stacks);
 #endif
