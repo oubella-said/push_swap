@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:12 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/14 02:37:27 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 01:54:30 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,13 @@ void mprint(t_stacks *stacks)
         i++;
     }
     printf("\n");
+}
+void t_bench_fil_m(t_stacks *stacks)
+{
+    if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return;
+    stacks->bench->disorder = ft_compute_disorder(stacks);
+    stacks->bench->stategy = "Medium / O(n√n)";
 }
 int ft_squirt(int number)
 {
@@ -95,4 +102,5 @@ void medium(t_stacks *stacks)
         past_middle = 0;
     }
    //mprint(stacks);
+    t_bench_fil_m(stacks);
 }

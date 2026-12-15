@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 01:18:14 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:06:14 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,13 @@ void jprint(t_stacks *stacks)
         i++;
     }
     printf("\n");
+}
+void t_bench_fil_c(t_stacks *stacks)
+{
+    if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return;
+    stacks->bench->disorder = ft_compute_disorder(stacks);
+    stacks->bench->stategy = "Complex / O(n log n)";
 }
 int count_bits(int max_rank_bit)
 {
@@ -51,7 +58,7 @@ void ft_radix(t_stacks *stacks)
         while(j > 0)
         {
             rank = tmp->rank;
-            tmp = tmp->next;            
+            tmp = tmp->next;
             if(((rank>>i) & 1) == 0)
                 pb(stacks);
             else
@@ -63,5 +70,6 @@ void ft_radix(t_stacks *stacks)
         j = 0;
         i++;
     }
-    jprint(stacks);
+    //jprint(stacks);
+    t_bench_fil_c(stacks);
 }
