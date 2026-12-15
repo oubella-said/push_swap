@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:12 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 14:28:29 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:30:11 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void mprint(t_stacks *stacks)
     }
     printf("\n");
 }
-void t_bench_fil_m(t_stacks *stacks)
+double t_bench_fil_m(t_stacks *stacks)
 {
     double disorder;
     
@@ -69,7 +69,8 @@ void medium(t_stacks *stacks)
     
     int larger_value = 0;
     int past_middle = 0;
-    t_bench_fil_m(stacks);
+     if(!stacks->strategy->adaptive)
+        t_bench_fil_m(stacks);
     tmp = stacks->a->node;   
     int pars = ft_squirt(stacks->a->size);
     while(stacks->a->size > 0)

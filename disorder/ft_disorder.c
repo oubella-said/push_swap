@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 14:18:46 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:21:52 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ void redirect_to_right_flag(t_stacks *stacks, double disorder)
             stacks->bench->stategy = "Adaptative / O(n log n)";
             stacks->bench->disorder = disorder;
         }
+        ft_radix(stacks);
         return ;
     }
     
@@ -47,7 +48,7 @@ void redirect_to_right_flag(t_stacks *stacks, double disorder)
 static int	ft_get(t_stack *stack, int index)
 {
 	t_node	*node;
-
+    
 	node = stack->node;
 	while (index > 0)
 	{

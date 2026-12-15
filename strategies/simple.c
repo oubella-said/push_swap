@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:02:05 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 14:25:15 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:30:03 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,8 @@ void ft_selection_sort(t_stacks *stacks)
     
     //if(t_bench_fil_s(stacks) == 0.00)
     //    return ;
-    t_bench_fil_s(stacks);
+     if(!stacks->strategy->adaptive)
+        t_bench_fil_s(stacks);
     i = 0;
     while(stacks->a->size > 0)
     {

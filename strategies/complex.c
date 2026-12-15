@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 14:31:01 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:27:16 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void jprint(t_stacks *stacks)
     }
     printf("\n");
 }
-void t_bench_fil_c(t_stacks *stacks)
+double t_bench_fil_c(t_stacks *stacks)
 {
     double disorder;
     
@@ -50,8 +50,8 @@ int count_bits(int max_rank_bit)
 
 void ft_radix(t_stacks *stacks)
 {
-    t_bench_fil_c(stacks);
-
+    if(!stacks->strategy->adaptive)
+        t_bench_fil_c(stacks);
     int rank = 0;
     int i = 0;
     
