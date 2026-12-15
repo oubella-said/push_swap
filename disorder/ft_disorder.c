@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_disorder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 17:21:52 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:45:39 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void redirect_to_right_flag(t_stacks *stacks, double disorder)
     if (disorder < 0.2)
     {
         ft_selection_sort(stacks);
+		//printf("waaaa\n");
         if(stacks->bench->check)
         {
             stacks->bench->stategy = "Adaptative / O(n²)";
