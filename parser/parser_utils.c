@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 01:40:11 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:07:36 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	ft_manage_modes(t_stacks *stacks)
     ranking(stacks);
     
     if (stacks->strategy->simple)
-        ft_selection_sort(stacks);
+        ft_selection_sort_s(stacks);
     if (stacks->strategy->complex)
         ft_radix(stacks);
     if (stacks->strategy->medium)
