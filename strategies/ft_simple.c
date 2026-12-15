@@ -6,33 +6,12 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/13 16:51:51 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:43:02 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 // insertion sort algorithm
 #include "push_swap.h"
-// مقارنة مع العدد السابق ادا اكبر نغير
-// void	ft_ins_sort(int *arr, int size)
-// {
-// 	int	i;
-// 	int	j;
-// 	int num;
-
-// 	i = 1;
-// 	while (i < size)
-// 	{
-// 		num = arr[i];
-// 		j = i - 1;
-// 		while (j >= 0 && arr[j] > num)
-// 		{
-// 			arr[j + 1] = arr[j];
-// 			j = j - 1;
-// 		}
-// 		arr[j + 1] = num;
-// 		i++;
-// 	}
-// }
 
 // bubble_sort
 // void	ft_bubble_sort(t_stacks *stacks)
@@ -63,6 +42,18 @@
 // 		i++;
 // 	}
 // }
+
+static int t_bench_fil_sm(t_stacks *stacks)
+{
+    double disorder;
+    
+    disorder = ft_compute_disorder(stacks); 
+    if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return disorder;
+    stacks->bench->disorder = disorder;
+    stacks->bench->stategy = "Simple / O(n²)";
+    return disorder;
+}
 
 int ft_find_the_little(t_stacks *stacks)
 {
@@ -105,6 +96,8 @@ void	ft_selection_sort(t_stacks *stacks)
 
 	if (!stacks || !stacks->a || !stacks->b || stacks->a->size < 2)
 		return ;
+	if(!stacks->strategy->adaptive)
+        t_bench_fil_sm(stacks);
 	while (stacks->a->size > 0)
 	{
 		num = ft_find_the_little(stacks);
