@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 16:37:08 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:16:12 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,28 +62,28 @@ double	ft_compute_disorder(t_stacks *stacks)
     t_stack *stack;
 	int	mistakes;
 	int	total_pairs;
+	int	i;
+	int	j;
 
     if (!stacks || stacks->a->size < 2)
         return (0);
     stack = stacks->a;
     mistakes = 0;
     total_pairs = 0;
-    a = stack->node;
-    while(a)
+    i = 0;
+    while(i < stack->size)
     {
-        b = a->next;
-        while(b)
+        j = i + 1;
+        while(j < stack->size)
         {
             total_pairs += 1;
-            if (a->num > b->num)
+            if (ft_get(stack, i) > ft_get(stack, j))
                 mistakes += 1;
-            b = b->next;
+            j++;
         }
-        a = a->next;
+        i++;
     }
     if (stacks->strategy->adaptive)
         redirect_to_right_flag(stacks, (double)mistakes / (double)total_pairs);
     return ((double)mistakes / (double)total_pairs);
 }
-
-// check if we need to use 3 of while

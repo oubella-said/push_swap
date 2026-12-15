@@ -80,7 +80,7 @@ void rrb(t_stacks *stacks);
 void rrr(t_stacks *stacks);
 
 //disorder
-double	ft_compute_disorder(t_stack *stack);
+double	ft_compute_disorder(t_stacks *stacks);
 
 //node operation
 t_node  *ft_create_node(int num);
@@ -116,7 +116,6 @@ void	ft_manage_modes(t_stacks *stacks);
 //benchmark
 void	ft_benchmark(t_bench *bench);
 void	ft_printdisorder(double disorder);
-double	ft_compute_disorder(t_stacks *stacks);
 void redirect_to_right_flag(t_stacks *stacks, double disorder);
 
 //dprintf
@@ -130,6 +129,7 @@ int		ft_dprintf(int fd, const char *format, ...);
 
 //simple
 void ft_selection_sort(t_stacks *stacks);
+void ft_selection_sort_s(t_stacks *stacks);
 //medium 
 void medium(t_stacks *stacks);
 //complex

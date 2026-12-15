@@ -2,20 +2,20 @@
 #include "../push_swap.h"
 
 #include "../push_swap.h"
-void kprint(t_stacks *stacks)
-{
-    t_node  *tmp = stacks->a->node;
-    int i;
-    i = 0;
-    while (i < stacks->a->size)
-    {
-        printf("%d", tmp->rank);
-        printf(" ");
-        tmp = tmp->next;
-        i++;
-    }
-    printf("\n");
-}
+// void kprint(t_stacks *stacks)
+// {
+//     t_node  *tmp = stacks->a->node;
+//     int i;
+//     i = 0;
+//     while (i < stacks->a->size)
+//     {
+//         printf("%d", tmp->rank);
+//         printf(" ");
+//         tmp = tmp->next;
+//         i++;
+//     }
+//     printf("\n");
+// }
 void ranking(t_stacks *stacks)
 {
     t_stack *a;

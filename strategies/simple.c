@@ -3,28 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:02:05 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 14:25:15 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:01:25 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-void gggprint(t_stacks *stacks)
-{
-    t_node  *tmp = stacks->b->node;
-    int i;
-    i = 0;
-    while (i < stacks->b->size)
-    {
-        printf("%d", tmp->rank);
-        printf(" ");
-        tmp = tmp->next;
-        i++;
-    }
-    printf("\n");
-}
+// void gggprint(t_stacks *stacks)
+// {
+//     t_node  *tmp = stacks->b->node;
+//     int i;
+//     i = 0;
+//     while (i < stacks->b->size)
+//     {
+//         printf("%d", tmp->rank);
+//         printf(" ");
+//         tmp = tmp->next;
+//         i++;
+//     }
+//     printf("\n");
+// }
 int t_bench_fil_s(t_stacks *stacks)
 {
     double disorder;
@@ -59,7 +59,7 @@ int  get_lower_value(t_stack *stack, int *position)
 	return number;
 }
 
-void ft_selection_sort(t_stacks *stacks)
+void ft_selection_sort_s(t_stacks *stacks)
 {
     int i;
     int past_middle = 0;
