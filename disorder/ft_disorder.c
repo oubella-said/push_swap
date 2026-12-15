@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 01:55:49 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:18:46 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ double	ft_compute_disorder(t_stacks *stacks)
 	int	i;
 	int	j;
 
-    if (!stack || stack->size < 2)
+    if (!stacks || stacks->a->size < 2)
         return (0);
     stack = stacks->a;
     mistakes = 0;
@@ -83,6 +83,7 @@ double	ft_compute_disorder(t_stacks *stacks)
         }
         i++;
     }
-    redirect_to_right_flag(stacks, (double)mistakes / (double)total_pairs);
+    if (stacks->strategy->adaptive)
+        redirect_to_right_flag(stacks, (double)mistakes / (double)total_pairs);
     return ((double)mistakes / (double)total_pairs);
 }

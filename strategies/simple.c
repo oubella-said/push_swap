@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:02:05 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 01:53:06 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:25:15 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,16 @@ void gggprint(t_stacks *stacks)
     }
     printf("\n");
 }
-void t_bench_fil_s(t_stacks *stacks)
+int t_bench_fil_s(t_stacks *stacks)
 {
+    double disorder;
+    
+    disorder = ft_compute_disorder(stacks); 
     if(!stacks->bench->check && !stacks->strategy->adaptive)
-        return;
-    stacks->bench->disorder = ft_compute_disorder(stacks);
+        return disorder;
+    stacks->bench->disorder = disorder;
     stacks->bench->stategy = "Simple / O(n²)";
+    return disorder;
 }
 int  get_lower_value(t_stack *stack, int *position)
 {
@@ -60,7 +64,10 @@ void ft_selection_sort(t_stacks *stacks)
     int i;
     int past_middle = 0;
     int min_numb;
-
+    
+    //if(t_bench_fil_s(stacks) == 0.00)
+    //    return ;
+    t_bench_fil_s(stacks);
     i = 0;
     while(stacks->a->size > 0)
     {
@@ -85,5 +92,4 @@ void ft_selection_sort(t_stacks *stacks)
         pa(stacks);
         i++;
     }
-    t_bench_fil_s(stacks);
 }

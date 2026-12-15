@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 02:06:14 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:31:01 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,14 @@ void jprint(t_stacks *stacks)
 }
 void t_bench_fil_c(t_stacks *stacks)
 {
+    double disorder;
+    
+    disorder = ft_compute_disorder(stacks); 
     if(!stacks->bench->check && !stacks->strategy->adaptive)
-        return;
-    stacks->bench->disorder = ft_compute_disorder(stacks);
+        return disorder;
+    stacks->bench->disorder = disorder;
     stacks->bench->stategy = "Complex / O(n log n)";
+    return (disorder);
 }
 int count_bits(int max_rank_bit)
 {
@@ -46,8 +50,11 @@ int count_bits(int max_rank_bit)
 
 void ft_radix(t_stacks *stacks)
 {
+    t_bench_fil_c(stacks);
+
     int rank = 0;
     int i = 0;
+    
     int j= stacks->a->size;
     t_node *tmp = stacks->a->node;
     int max_rank_bit = count_bits(stacks->a->size - 1);
@@ -71,5 +78,4 @@ void ft_radix(t_stacks *stacks)
         i++;
     }
     //jprint(stacks);
-    t_bench_fil_c(stacks);
 }
