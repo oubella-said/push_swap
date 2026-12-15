@@ -111,6 +111,8 @@ void	ft_manage_modes(t_stacks *stacks);
 //benchmark
 void	ft_benchmark(t_bench *bench);
 void	ft_printdisorder(double disorder);
+double	ft_compute_disorder(t_stacks *stacks);
+void redirect_to_right_flag(t_stacks *stacks, double disorder);
 
 //dprintf
 int		ft_putchar(int fd, char c);
@@ -125,6 +127,8 @@ int		ft_dprintf(int fd, const char *format, ...);
 void ft_selection_sort(t_stacks *stacks);
 //medium 
 void medium(t_stacks *stacks);
+//complex
+void ft_radix(t_stacks *stacks);
 //Ranking
 void ranking(t_stacks *stacks);
 #endif
