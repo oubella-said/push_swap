@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 16:38:49 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:39:00 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_manage_modes(t_stacks *stacks)
     if (stacks->strategy->complex)
         ft_radix(stacks);
     if (stacks->strategy->medium)
-        medium(stacks);
+        // medium(stacks);
     if (stacks->strategy->adaptive)
         ft_compute_disorder(stacks);
 	if (stacks->bench->check)

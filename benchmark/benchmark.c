@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   benchmark.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:55:09 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 01:57:19 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:35:39 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_benchmark(t_bench *bench)
 	if (!bench)
 		return ;
 	ft_printdisorder(bench->disorder);
-	ft_dprintf(2, "\n[bench] strategy: %s\n", bench->stategy);
+	ft_dprintf(2, "[bench] strategy: %s\n", bench->stategy);
 	ft_dprintf(2, "[bench] total_ops: %d\n", bench->total);
 	ft_dprintf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
 				bench->ops[op_sa], bench->ops[op_sb], bench->ops[op_ss],
