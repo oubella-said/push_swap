@@ -1,5 +1,21 @@
 #include "../push_swap.h"
 
+int ft_sqrt(int n)
+{
+    int i;
+
+    i = 1;
+    if (n == 0)
+        return (1);
+    while (i <= n / i)
+    {
+        if (i == n / i)
+            return (i);
+        i++;
+    }
+    return (i - 1);
+}
+
 void  ft_take_chunks(t_stacks *stacks, int chunk)
 {
     int i;
