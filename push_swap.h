@@ -79,6 +79,9 @@ void rra(t_stacks *stacks);
 void rrb(t_stacks *stacks);
 void rrr(t_stacks *stacks);
 
+//disorder
+double	ft_compute_disorder(t_stack *stack);
+
 //node operation
 t_node  *ft_create_node(int num);
 void    ft_add_back(t_stack *stack, t_node *node);

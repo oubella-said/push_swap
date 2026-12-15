@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 12:16:54 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:30:10 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	ft_manage_modes(t_stacks *stacks)
     if (stacks->strategy->medium)
         ft_chunk_based(stacks);
 	if (stacks->strategy->adaptive || stacks->bench->check)
-		stacks->bench->disorder = ft_compute_disorder(stacks);
+		stacks->bench->disorder = ft_compute_disorder(stacks->a);
     if (stacks->strategy->adaptive)
 		return ;
         // ft_compute_disorder(stacks);

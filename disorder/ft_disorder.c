@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_disorder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/10 17:38:28 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:39:01 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,27 +28,27 @@ static int	ft_get(t_stack *stack, int index)
 
 double	ft_compute_disorder(t_stack *stack)
 {
+	t_node	*a;
+	t_node	*b;
 	int	mistakes;
 	int	total_pairs;
-	int	i;
-	int	j;
 
     if (!stack || stack->size < 2)
         return (0);
     mistakes = 0;
     total_pairs = 0;
-    i = 0;
-    while(i < stack->size)
+    a = stack->node;
+    while(a)
     {
-        j = i + 1;
-        while(j < stack->size)
+        b = a->next;
+        while(b)
         {
             total_pairs += 1;
-            if (ft_get(stack, i) > ft_get(stack, j))
+            if (a->num > b->num)
                 mistakes += 1;
-            j++;
+            b = b->next;
         }
-        i++;
+        a = a->next;
     }
     return ((double)mistakes / (double)total_pairs);
 }
