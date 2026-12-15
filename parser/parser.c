@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/12 14:44:09 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:10:54 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int ft_feed_stack(char *arg,t_stacks *stacks)
     int i;
     
     i = 0;
-    number = ft_atoi(arg);
+    number = ft_atoi(arg);// 44-5 fix this
     if (number == 0 && ft_strcmp(arg, "0"))
         return 0;
     if (!stacks->a->node)
@@ -96,8 +96,9 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
+    if (!stacks->strategy->complex && !stacks->strategy->medium && !stacks->strategy->simple && !stacks->strategy->adaptive)
+        stacks->strategy->adaptive = true;
 	ft_manage_modes(stacks);
-    ggprint(stacks); // function print the number;
     return 1;
 }
 

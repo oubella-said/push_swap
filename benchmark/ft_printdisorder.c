@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printdisorder.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:58:03 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/10 15:46:43 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:12:25 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,6 @@ void	ft_printdisorder(double disorder)
 	ft_dprintf(2, "[bench] disorder: %d.", num / 100);
 	if (num % 100 < 10)
 		ft_dprintf(2, "0");// here if we have num like this 4506 it while print if first ft_dprintf 45 in here it while print 0 
-	ft_dprintf(2, "%d%%", num % 100); // while print 6 and %
+	ft_dprintf(2, "%d%%\n", num % 100); // while print 6 and %
 }
 // u need to be 49.56 know it just 4956 because of int it will remove .56;
