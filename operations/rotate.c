@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:27:21 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/12 13:54:39 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:44:54 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,6 @@ void rr(t_stacks *stacks)
     {
 	    stacks->bench->ops[op_rr]++;
         stacks->bench->total++;
-	}
+    }
 	ft_dprintf(1, "rr\n");
 }

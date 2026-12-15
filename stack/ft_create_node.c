@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:11:32 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/03 13:16:06 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:20:52 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,6 @@ t_node  *ft_create_node(int num)
     node->num = num;
     node->next = NULL;
     node->prev = NULL;
+    node->rank = 0;
     return (node);
 }
