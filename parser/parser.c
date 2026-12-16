@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/16 18:03:49 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:34:54 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,14 @@ the usre and feed it to teh outher functions
 
 int ft_feed_stack(char *arg,t_stacks *stacks)
 {
-    int number;
-    t_node *tmp;
-    int i;
+    int		number;
+    t_node	*tmp;
+    int		i;
     
     i = 0;
     number = ft_atoi(arg);// 44-5 fix this
-	printf("number %d\n", number);
     if (number == 0 && ft_strcmp(arg, "0"))
-        return 0;
+    	return (0);
     if (!stacks->a->node)
     {    
         ft_add_front(stacks->a, ft_create_node(number));

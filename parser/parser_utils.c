@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/16 18:26:06 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:31:55 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 void	ft_manage_modes(t_stacks *stacks)
 {
-    double i;
+    double	i;
+	
 	if (!stacks)
 		return ;
     ranking(stacks);
-    
     if (stacks->strategy->simple)
         ft_selection_sort(stacks);
     if (stacks->strategy->complex)
