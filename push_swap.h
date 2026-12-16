@@ -53,7 +53,6 @@ typedef struct s_bench
 	bool	check;
 	double	disorder;
 	char *stategy;
-	char *complexity;
 	int	total;//add total moves counte//fix rr caling ra and rb and they are counted
 	int	ops[11];
 }				t_bench;

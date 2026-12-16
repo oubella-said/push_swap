@@ -16,6 +16,18 @@ int ft_sqrt(int n)
     return (i - 1);
 }
 
+double t_bench_fil_mm(t_stacks *stacks)
+{
+    double disorder;
+    
+    disorder = ft_compute_disorder(stacks); 
+    if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return disorder;
+    stacks->bench->disorder = disorder;
+    stacks->bench->stategy = "Medium / O(n√n)";
+    return (disorder);
+}
+
 void  ft_take_chunks(t_stacks *stacks, int chunk)
 {
     int i;
@@ -65,6 +77,8 @@ void    ft_chunk_based(t_stacks *stacks)
 
     if (!stacks || !stacks->a || stacks->a->size < 2)
         return ;
+	if(!stacks->strategy->adaptive)
+        t_bench_fil_m(stacks);
     chunk = ft_sqrt(stacks->a->size - 1);
     if (chunk < 1) // because ra dont stop;
         chunk = 1;
