@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 17:48:17 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:03:49 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,12 +81,12 @@ void ggprint(t_stacks *stacks)
 
 int  ft_manage_input(int argc, char *argv[])    
 {
-    int  i;
+    int  		i;
 	t_stacks	*stacks;
 
     stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
     if (!stacks)
-        return (0); 
+        return (0);
     i = 1;
     while (i < argc)
     {
@@ -107,12 +107,12 @@ int     main(int argc, char *argv[])
 {
     if (argc <= 1)
     {
-        write(2,"Error\n", 6);
+        ft_dprintf(2,"Error\n");
         return (0);
     }
     if (ft_manage_input(argc, argv) == 0)
     {
-        write(2, "Error\n", 6);
-        return 0;
+        ft_dprintf(2,"Error\n");
+        return (0);
     }
 }

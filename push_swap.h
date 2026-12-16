@@ -130,6 +130,7 @@ int		ft_dprintf(int fd, const char *format, ...);
 void ft_selection_sort(t_stacks *stacks);
 void ft_selection_sort_s(t_stacks *stacks);
 //medium 
+void    ft_chunk_based(t_stacks *stacks);
 void medium(t_stacks *stacks);
 //complex
 void ft_radix(t_stacks *stacks);
