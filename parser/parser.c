@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/16 18:34:54 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:40:02 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,43 +24,43 @@ int ft_feed_stack(char *arg,t_stacks *stacks)
     int		i;
     
     i = 0;
-    number = ft_atoi(arg);// 44-5 fix this
+    number = ft_atoi(arg);
     if (number == 0 && ft_strcmp(arg, "0"))
     	return (0);
     if (!stacks->a->node)
     {    
         ft_add_front(stacks->a, ft_create_node(number));
-        return 1;
+        return (1);
     }
     tmp = stacks->a->node;
-    while(i < stacks->a->size)
+    while (i < stacks->a->size)
     {
         if (tmp->num == number)
-            return 0;
+            return (0);
         i++;
         tmp = tmp->next;
     }
     ft_add_back(stacks->a, ft_create_node(number));
-    return 1;
+    return (1);
 }
 
 int ft_manage_splits(char *arg, int *space, t_stacks *stacks)
 {
-    char **args;
-    int i;
+    char	**args;
+    int		i;
     
     if (!space)
         if (!ft_feed_stack(arg, stacks))
             return (0);
     i = 0;
     args = ft_split(arg, ' ');
-    while(args[i])
+    while (args[i])
     {
         if (!ft_feed_stack(args[i], stacks))
-            return 0;
+            return (0);
         i++;
     }
-    return 1;
+    return (1);
 }
 
 void ggprint(t_stacks *stacks)

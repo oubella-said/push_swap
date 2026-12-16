@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/16 18:31:55 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:48:17 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,15 +34,15 @@ void	ft_manage_modes(t_stacks *stacks)
 int ft_ismode(char *mode, t_stacks *stacks)
 {
     if (!mode)
-        return 0;
+        return (0);
     if (stacks->strategy->adaptive && (stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex))
-        return 0;
+        return (0);
     if (!ft_strcmp(mode, "--bench"))
     {
         stacks->bench->check = true;
-        return 1;
+        return (1);
     }
-    return 0;
+    return (0);
 }
 int     ft_isdigit(char *arg, t_stacks *stacks)
 {
@@ -67,26 +67,26 @@ int     ft_isdigit(char *arg, t_stacks *stacks)
 int  ft_isflag(char *flag, t_stacks *stacks)
 {
     if(stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex || stacks->strategy->adaptive)
-            return 0; // check stacks first than strategy;
+            return (0); // check stacks first than strategy;
     else if (!ft_strcmp(flag, "--simple"))
     {
         stacks->strategy->simple = true;
-        return 1;
+        return (1);
     }
     else if (!ft_strcmp(flag, "--medium"))
     {
         stacks->strategy->medium = true;
-        return 1;
+        return (1);
     }
     else if (!ft_strcmp(flag, "--complex"))
     {
         stacks->strategy->complex = true;
-        return 1;
+        return (1);
     }
     else if (!ft_strcmp(flag, "--adaptive"))
     {
         stacks->strategy->adaptive = true;
-        return 1;
+        return (1);
     }
-    return 0;
+    return (0);
 }
