@@ -6,13 +6,13 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:40:23 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/17 10:37:51 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:01:36 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t	ft_strlen(const char *s)
+size_t	ft_strlen1(const char *s)
 {
 	size_t	i;
 
@@ -33,7 +33,7 @@ static char	*ft_strdup(const char *s)
 
 	if (!s)
 		return (NULL);
-	len = ft_strlen(s);
+	len = ft_strlen1(s);
 	p = malloc((len * sizeof(char)) + 1);
 	if (!p)
 		return (NULL);
@@ -81,7 +81,7 @@ char	*ft_strjoin(char *s1, char *s2)
 		return (ft_strdup(s2));
 	if (!s2)
 		return (ft_strdup(s1));
-	len = ft_strlen(s1) + ft_strlen(s2);
+	len = ft_strlen1(s1) + ft_strlen1(s2);
 	p = malloc(((len) * sizeof(char) + 1));
 	if (!p)
 		return (NULL);
