@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/16 18:48:17 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:31:16 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,8 @@ int ft_ismode(char *mode, t_stacks *stacks)
         return (0);
     if (stacks->strategy->adaptive && (stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex))
         return (0);
+	if (stacks->bench->check)
+		return (0);
     if (!ft_strcmp(mode, "--bench"))
     {
         stacks->bench->check = true;
