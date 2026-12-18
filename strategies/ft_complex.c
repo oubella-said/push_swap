@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:06:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/18 22:13:44 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:26:58 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,7 @@ void	ft_radix_m(t_stacks *stacks)
 	int size;
 	int size_bits;
 	
-	if (!stacks->strategy->adaptive)
-		t_bench_fil_cm(stacks);
+	t_bench_fil_cm(stacks);
 	i = 0;
 	size_bits = ft_bits(stacks->a->size - 1);
 	while (i < size_bits)

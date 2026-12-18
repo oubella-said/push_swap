@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/18 22:09:35 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:25:40 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,8 +101,7 @@ void	ft_selection_sort(t_stacks *stacks)
 
 	if (!stacks || !stacks->a || !stacks->b || stacks->a->size < 2)
 		return ;
-	if(!stacks->strategy->adaptive)
-        t_bench_fil_sm(stacks);
+    t_bench_fil_sm(stacks);
 	while (stacks->a->size > 0)
 	{
 		num = ft_find_the_little(stacks);

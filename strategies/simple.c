@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:02:05 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/18 22:10:38 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:25:58 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,8 +72,7 @@ void ft_selection_sort_s(t_stacks *stacks)
     
     //if(t_bench_fil_s(stacks) == 0.00)
     //    return ;
-     if(!stacks->strategy->adaptive)
-        t_bench_fil_s(stacks);
+    t_bench_fil_s(stacks);
     i = 0;
     while(stacks->a->size > 0)
     {

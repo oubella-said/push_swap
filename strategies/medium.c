@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:12 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/18 22:11:30 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:26:17 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,7 @@ void medium(t_stacks *stacks)
     
     int larger_value = 0;
     int past_middle = 0;
-     if(!stacks->strategy->adaptive)
-        t_bench_fil_m(stacks);
+    t_bench_fil_m(stacks);
     tmp = stacks->a->node;   
     int pars = ft_squirt(stacks->a->size);
     while(stacks->a->size > 0)
