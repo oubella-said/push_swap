@@ -9,7 +9,7 @@ void	ft_adaptive(t_stacks *stacks)
 		stacks->bench->disorder = disorder;
 	if (disorder < 0.2 || stacks->a->size == 0)
     {
-        ft_selection_sort(stacks);
+        ft_selection_sort_s(stacks);
         return ;
     }
     else if (disorder >= 0.2 && disorder < 0.5)

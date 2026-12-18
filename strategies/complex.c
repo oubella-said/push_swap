@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/18 22:27:10 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:54:09 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,8 @@ int count_bits(int max_rank_bit)
 
 void ft_radix(t_stacks *stacks)
 {
-    t_bench_fil_c(stacks);
+    if(t_bench_fil_c(stacks) == 0)
+        return ;
     int rank = 0;
     int i = 0;
     

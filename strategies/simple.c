@@ -6,11 +6,12 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:02:05 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/18 22:25:58 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:39:09 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
 void gggprint(t_stacks *stacks)
 {
     t_node  *tmp = stacks->b->node;
@@ -70,9 +71,8 @@ void ft_selection_sort_s(t_stacks *stacks)
     int past_middle = 0;
     int min_numb;
     
-    //if(t_bench_fil_s(stacks) == 0.00)
-    //    return ;
-    t_bench_fil_s(stacks);
+	if(t_bench_fil_s(stacks) == 0)
+        return ;
     i = 0;
     while(stacks->a->size > 0)
     {

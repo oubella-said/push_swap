@@ -81,7 +81,8 @@ void    ft_chunk_based(t_stacks *stacks)
 
     if (!stacks || !stacks->a || stacks->a->size < 2)
         return ;
-    t_bench_fil_mm(stacks);
+    if(t_bench_fil_mm(stacks) == 0)
+        return ;
     chunk = ft_sqrt(stacks->a->size - 1);
     if (chunk < 1) // because ra dont stop;
         chunk = 1;
