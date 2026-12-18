@@ -6,11 +6,24 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:06:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/17 18:50:43 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:53:59 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+double t_bench_fil_cm(t_stacks *stacks)
+{
+    double disorder;
+    
+    disorder = ft_compute_disorder(stacks); 
+    if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return disorder;
+    stacks->bench->disorder = disorder;
+    stacks->bench->stategy = "Complex / O(n log n)";
+    return (disorder);
+}
+
 
 int ft_bits(int rank_bits)
 {
@@ -26,13 +39,15 @@ int ft_bits(int rank_bits)
 }
 
 
-void	ft_radix(t_stacks *stacks)
+void	ft_radix_m(t_stacks *stacks)
 {
 	int i;
 	int j;
 	int size;
 	int size_bits;
 	
+	if (!stacks->strategy->adaptive)
+		t_bench_fil_cm(stacks);
 	i = 0;
 	size_bits = ft_bits(stacks->a->size - 1);
 	while (i < size_bits)

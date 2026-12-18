@@ -134,6 +134,7 @@ void    ft_chunk_based(t_stacks *stacks);
 void medium(t_stacks *stacks);
 //complex
 void ft_radix(t_stacks *stacks);
+void	ft_radix_m(t_stacks *stacks);
 //Ranking
 void ranking(t_stacks *stacks);
 #endif

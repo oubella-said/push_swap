@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/17 10:31:16 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:55:05 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	ft_manage_modes(t_stacks *stacks)
     if (stacks->strategy->simple)
         ft_selection_sort(stacks);
     if (stacks->strategy->complex)
-        ft_radix(stacks);
+        ft_radix_m(stacks);
     if (stacks->strategy->medium)
         ft_chunk_based(stacks);
     if (stacks->strategy->adaptive)
