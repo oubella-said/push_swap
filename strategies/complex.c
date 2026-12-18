@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 17:27:16 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:13:35 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,22 @@ void jprint(t_stacks *stacks)
     }
     printf("\n");
 }
-double t_bench_fil_c(t_stacks *stacks)
+
+static double t_bench_fil_c(t_stacks *stacks)
 {
     double disorder;
-    
-    disorder = ft_compute_disorder(stacks); 
-    if(!stacks->bench->check && !stacks->strategy->adaptive)
-        return disorder;
-    stacks->bench->disorder = disorder;
-    stacks->bench->stategy = "Complex / O(n log n)";
-    return (disorder);
+	
+	disorder = ft_compute_disorder(stacks);
+	if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return disorder; 
+    if(stacks->strategy->complex)
+	{
+    	stacks->bench->disorder = disorder;
+		stacks->bench->stategy = "Complex / O(n log n)";
+	}
+    else
+		stacks->bench->stategy = "Adaptative / O(n log n)";
+	return disorder;
 }
 int count_bits(int max_rank_bit)
 {

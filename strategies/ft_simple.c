@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 18:43:02 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:09:35 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,16 +43,21 @@
 // 	}
 // }
 
-static int t_bench_fil_sm(t_stacks *stacks)
+static double t_bench_fil_sm(t_stacks *stacks)
 {
     double disorder;
-    
-    disorder = ft_compute_disorder(stacks); 
-    if(!stacks->bench->check && !stacks->strategy->adaptive)
+	
+	disorder = ft_compute_disorder(stacks); 
+	if(!stacks->bench->check && !stacks->strategy->adaptive)
         return disorder;
-    stacks->bench->disorder = disorder;
-    stacks->bench->stategy = "Simple / O(n²)";
-    return disorder;
+    if(stacks->strategy->simple)
+	{
+    	stacks->bench->disorder = disorder;
+		stacks->bench->stategy = "Simple / O(n²)";
+	}
+    else
+		stacks->bench->stategy = "Adaptative / O(n²)";
+	return disorder;
 }
 
 int ft_find_the_little(t_stacks *stacks)

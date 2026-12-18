@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:12 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 17:30:11 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:11:30 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,22 @@ void mprint(t_stacks *stacks)
     }
     printf("\n");
 }
-double t_bench_fil_m(t_stacks *stacks)
+
+static double t_bench_fil_m(t_stacks *stacks)
 {
     double disorder;
-    
-    disorder = ft_compute_disorder(stacks); 
-    if(!stacks->bench->check && !stacks->strategy->adaptive)
-        return disorder;
-    stacks->bench->disorder = disorder;
-    stacks->bench->stategy = "Medium / O(n√n)";
-    return (disorder);
+	
+	disorder = ft_compute_disorder(stacks);
+	if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return disorder; 
+    if(stacks->strategy->medium)
+	{
+    	stacks->bench->disorder = disorder;
+		stacks->bench->stategy = "Medium / O(n√n)";
+	}
+    else
+		stacks->bench->stategy = "Adaptative / O(n√n)";
+	return disorder;
 }
 int ft_squirt(int number)
 {

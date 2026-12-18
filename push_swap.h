@@ -105,7 +105,7 @@ size_t ft_strlcpy(char *dest, const char *src, size_t size);
 int	ft_strcmp(const char *s1, const char *s2);
 //utils parser
 int ft_feed_stack(char *arg,t_stacks *stacks);
-int ft_manage_splits(char *arg, int *space, t_stacks *stacks);
+int ft_manage_splits(char *arg, t_stacks *stacks);
 int     ft_isdigit(char *arg, t_stacks *stacks);
 int ft_ismode(char *mode, t_stacks *stacks);
 int  ft_isflag(char *flag, t_stacks *stacks);
@@ -136,5 +136,6 @@ void medium(t_stacks *stacks);
 void ft_radix(t_stacks *stacks);
 void	ft_radix_m(t_stacks *stacks);
 //Ranking
+void	ft_adaptive(t_stacks *stacks);
 void ranking(t_stacks *stacks);
 #endif

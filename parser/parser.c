@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/18 11:01:46 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:46:28 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,22 +44,21 @@ int ft_feed_stack(char *arg,t_stacks *stacks)
     return (1);
 }
 
-int ft_manage_splits(char *arg, int *space, t_stacks *stacks)
+int ft_manage_splits(char *arg, t_stacks *stacks)
 {
     char	**args;
     int		i;
     
-    if (!space)
-        if (!ft_feed_stack(arg, stacks))
-            return (0);
     i = 0;
     args = ft_split(arg, ' ');
     while (args[i])
     {
         if (!ft_feed_stack(args[i], stacks))
             return (0);
+		free(args[i]);
         i++;
     }
+	free(args);
     return (1);
 }
 
@@ -99,19 +98,15 @@ int  ft_manage_input(int argc, char *argv[])
     if (!stacks->strategy->complex && !stacks->strategy->medium && !stacks->strategy->simple && !stacks->strategy->adaptive)
         stacks->strategy->adaptive = true;
 	ft_manage_modes(stacks);
+	ft_clear_stacks(stacks);
     return (1);
 }
 
 int     main(int argc, char *argv[])
 {
-    // if (argc <= 1)
-    // {
-    //     ft_dprintf(2,"Error\n");
-    //     return (0);
-    // }
     if (ft_manage_input(argc, argv) == 0)
     {
         ft_dprintf(2,"Error\n");
-        return (0);
+        return (-1);
     }
 }

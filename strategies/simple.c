@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:02:05 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 18:42:34 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:10:38 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,21 @@ void gggprint(t_stacks *stacks)
     }
     printf("\n");
 }
-int t_bench_fil_s(t_stacks *stacks)
+static double t_bench_fil_s(t_stacks *stacks)
 {
     double disorder;
-    
-    disorder = ft_compute_disorder(stacks); 
-    if(!stacks->bench->check && !stacks->strategy->adaptive)
-        return disorder;
-    stacks->bench->disorder = disorder;
-    stacks->bench->stategy = "Simple / O(n²)";
-    return disorder;
+	
+	disorder = ft_compute_disorder(stacks);
+	if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return disorder; 
+    if(stacks->strategy->simple)
+	{
+    	stacks->bench->disorder = disorder;
+		stacks->bench->stategy = "Simple / O(n²)";
+	}
+    else
+		stacks->bench->stategy = "Adaptative / O(n²)";
+	return disorder;
 }
 int  get_lower_value(t_stack *stack, int *position)
 {

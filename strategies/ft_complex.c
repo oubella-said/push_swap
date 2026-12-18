@@ -6,22 +6,27 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:06:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/17 18:53:59 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:13:44 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-double t_bench_fil_cm(t_stacks *stacks)
+static double t_bench_fil_cm(t_stacks *stacks)
 {
     double disorder;
-    
-    disorder = ft_compute_disorder(stacks); 
-    if(!stacks->bench->check && !stacks->strategy->adaptive)
-        return disorder;
-    stacks->bench->disorder = disorder;
-    stacks->bench->stategy = "Complex / O(n log n)";
-    return (disorder);
+	
+	disorder = ft_compute_disorder(stacks);
+	if(!stacks->bench->check && !stacks->strategy->adaptive)
+        return disorder; 
+    if(stacks->strategy->complex)
+	{
+    	stacks->bench->disorder = disorder;
+		stacks->bench->stategy = "Complex / O(n log n)";
+	}
+    else
+		stacks->bench->stategy = "Adaptative / O(n log n)";
+	return disorder;
 }
 
 

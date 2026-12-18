@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/17 18:55:05 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:54:43 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	ft_manage_modes(t_stacks *stacks)
     if (stacks->strategy->medium)
         ft_chunk_based(stacks);
     if (stacks->strategy->adaptive)
-        ft_compute_disorder(stacks);
+        ft_adaptive(stacks);
 	if (stacks->bench->check)
 		ft_benchmark(stacks->bench);
 	
@@ -48,21 +48,18 @@ int ft_ismode(char *mode, t_stacks *stacks)
 }
 int     ft_isdigit(char *arg, t_stacks *stacks)
 {
-    int		len;
     size_t	i;
     
-	len = 0;
 	i = 0;
 	if (!arg)
     	return (0);
     while (arg[i])
     {
-        if (!(arg[i] >= '0' && arg[i] <= '9') && (arg[i] != 32) && (arg[i] != '-'))
+        if (!(arg[i] >= '0' && arg[i] <= '9') && (arg[i] != 32) && (arg[i] != '-') && (arg[i] != '+'))
             return(0);
         i++;
-        len++;
     }
-    if (!ft_manage_splits(arg, &len, stacks))
+    if (!ft_manage_splits(arg, stacks))
         return 0;
     return (1);
 }
