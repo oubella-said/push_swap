@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/18 21:46:28 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:08:13 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,20 @@ the usre and feed it to teh outher functions
 */
 #include "../push_swap.h"
 #include "unistd.h"
-
+void kgggprint(t_stacks *stacks)
+{
+    t_node  *tmp = stacks->b->node;
+    int i;
+    i = 0;
+    while (i < stacks->b->size)
+    {
+        printf("%d", tmp->rank);
+        printf(" ");
+        tmp = tmp->next;
+        i++;
+    }
+    printf("\n");
+}
 int ft_feed_stack(char *arg,t_stacks *stacks)
 {
     int		number;
