@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 01:40:11 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:58:38 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ int ft_ismode(char *mode, t_stacks *stacks)
 {
     if (!mode)
         return 0;
-    if (stacks->strategy->adaptive && (stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex))
+    if ((stacks->strategy->adaptive && (stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex))|| 
+        stacks->bench->check)
         return 0;
     if (!ft_strcmp(mode, "--bench"))
     {

@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/14 17:10:54 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:49:13 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,20 @@ the usre and feed it to teh outher functions
 */
 #include "../push_swap.h"
 #include "unistd.h"
-
+void kgggprint(t_stacks *stacks)
+{
+    t_node  *tmp = stacks->b->node;
+    int i;
+    i = 0;
+    while (i < stacks->b->size)
+    {
+        printf("%d", tmp->rank);
+        printf(" ");
+        tmp = tmp->next;
+        i++;
+    }
+    printf("\n");
+}
 int ft_feed_stack(char *arg,t_stacks *stacks)
 {
     int number;
@@ -98,7 +111,8 @@ int  ft_manage_input(int argc, char *argv[])
     }
     if (!stacks->strategy->complex && !stacks->strategy->medium && !stacks->strategy->simple && !stacks->strategy->adaptive)
         stacks->strategy->adaptive = true;
-	ft_manage_modes(stacks);
+    ft_manage_modes(stacks);
+    
     return 1;
 }
 
@@ -106,7 +120,7 @@ int     main(int argc, char *argv[])
 {
     if (argc <= 1)
     {
-        write(2,"Error\n", 6);
+        write(2,"\n", 1);
         return (0);
     }
     if (ft_manage_input(argc, argv) == 0)
