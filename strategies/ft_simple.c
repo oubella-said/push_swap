@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/19 17:22:27 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 18:10:05 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,12 @@ int	ft_position(t_stacks *stacks, int rank)
 
 void	ft_selection_sort(t_stacks *stacks)
 {
-	int rank;
+	int	rank;
 
 	if (!stacks || !stacks->a || !stacks->b || stacks->a->size < 2)
 		return ;
-    if(t_bench_fil_sm(stacks) == 0)
-        return ;
+	if (t_bench_fil_sm(stacks) == 0)
+		return ;
 	rank = 0;
 	while (stacks->a->size > 0)
 	{
