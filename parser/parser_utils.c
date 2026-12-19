@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/19 16:23:10 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:25:27 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	ft_manage_modes(t_stacks *stacks)
 
 int	ft_ismode(char *mode, t_stacks *stacks)
 {
-	if (!mode)
+	if (!mode || !stacks || !stacks->strategy)
 		return (0);
 	if ((stacks->strategy->adaptive
 			&& (stacks->strategy->simple || stacks->strategy->medium
@@ -52,7 +52,7 @@ int	ft_isdigit(char *arg, t_stacks *stacks)
 	size_t	i;
 
 	i = 0;
-	if (!arg)
+	if (!arg || !stacks)
 		return (0);
 	while (arg[i])
 	{
