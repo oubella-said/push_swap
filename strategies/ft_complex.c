@@ -6,34 +6,33 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:06:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/18 22:53:58 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:09:25 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static double t_bench_fil_cm(t_stacks *stacks)
+static double	t_bench_fil_cm(t_stacks *stacks)
 {
-    double disorder;
-	
+	double	disorder;
+
 	disorder = ft_compute_disorder(stacks);
-	if(!stacks->bench->check && !stacks->strategy->adaptive)
-        return disorder; 
-    if(stacks->strategy->complex)
+	if (!stacks->bench->check && !stacks->strategy->adaptive)
+		return (disorder);
+	if (stacks->strategy->complex)
 	{
-    	stacks->bench->disorder = disorder;
+		stacks->bench->disorder = disorder;
 		stacks->bench->stategy = "Complex / O(n log n)";
 	}
-    else
+	else
 		stacks->bench->stategy = "Adaptative / O(n log n)";
-	return disorder;
+	return (disorder);
 }
 
-
-int ft_bits(int rank_bits)
+int	ft_bits(int rank_bits)
 {
-	int i;
-	
+	int	i;
+
 	i = 0;
 	while (rank_bits > 0)
 	{
@@ -43,16 +42,15 @@ int ft_bits(int rank_bits)
 	return (i);
 }
 
-
 void	ft_radix_m(t_stacks *stacks)
 {
-	int i;
-	int j;
-	int size;
-	int size_bits;
-	
-	if(t_bench_fil_cm(stacks) == 0)
-        return ;
+	int	i;
+	int	j;
+	int	size;
+	int	size_bits;
+
+	if (t_bench_fil_cm(stacks) == 0)
+		return ;
 	i = 0;
 	size_bits = ft_bits(stacks->a->size - 1);
 	while (i < size_bits)
@@ -69,6 +67,6 @@ void	ft_radix_m(t_stacks *stacks)
 		}
 		while (stacks->b->size)
 			pa(stacks);
-		i++;	
+		i++;
 	}
 }
