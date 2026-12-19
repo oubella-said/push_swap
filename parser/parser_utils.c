@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/19 16:25:27 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:55:05 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,9 @@ int	ft_isdigit(char *arg, t_stacks *stacks)
 {
 	size_t	i;
 
-	i = 0;
 	if (!arg || !stacks)
 		return (0);
+	i = 0;
 	while (arg[i])
 	{
 		if (!(arg[i] >= '0' && arg[i] <= '9')
