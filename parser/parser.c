@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/19 16:34:55 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:48:55 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,8 @@ int	ft_manage_input(int argc, char *argv[])
 	int			i;
 	t_stacks	*stacks;
 
+	if (!argc || !argv)
+		return (0);
 	stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
 	if (!stacks)
 		return (0);
