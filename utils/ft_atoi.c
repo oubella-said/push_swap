@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/12 14:43:09 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:22:52 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int ft_sign(char nptr, size_t *i)
+static int	ft_sign(char nptr, size_t *i)
 {
-	int sign;
+	int	sign;
 
 	sign = 1;
 	if (nptr == '-' || nptr == '+')
@@ -26,7 +26,7 @@ static int ft_sign(char nptr, size_t *i)
 	return (sign);
 }
 
-int ft_atoi(const char *nptr)
+int	ft_atoi(const char *nptr)
 {
 	size_t	i;
 	int		sign;
@@ -43,13 +43,13 @@ int ft_atoi(const char *nptr)
 	{
 		result = result * 10 + nptr[i] - '0';
 		if (result > INT_MAX && sign == -1)
-			return (0) ;		
+			return (0);
 		if (result > INT_MAX && sign == 1)
-			return (0) ;
+			return (0);
 		i++;
 	}
 	if (nptr[i])
-	 	return (0);
+		return (0);
 	return ((int)(result * sign));
 }
 //problem 

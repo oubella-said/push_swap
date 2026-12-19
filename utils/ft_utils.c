@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:20:22 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/11 21:11:38 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 03:24:23 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
-size_t ft_strlcpy(char *dest, const char *src, size_t size)
+size_t	ft_strlcpy(char *dest, const char *src, size_t size)
 {
 	size_t	i;
 	size_t	lensrc;
@@ -48,7 +48,7 @@ size_t ft_strlcpy(char *dest, const char *src, size_t size)
 	if (size == 0)
 		return (lensrc);
 	if (!dest)
-		return(0);
+		return (0);
 	while (i < size - 1 && src[i])
 	{
 		dest[i] = src[i];
@@ -57,4 +57,3 @@ size_t ft_strlcpy(char *dest, const char *src, size_t size)
 	dest[i] = '\0';
 	return (lensrc);
 }
-//handel err in all project

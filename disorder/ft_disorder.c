@@ -3,26 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   ft_disorder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/18 23:01:03 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 02:40:00 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include"../push_swap.h"
+#include "../push_swap.h"
 
-double ft_compute_disorder(t_stacks *stacks)
+int	calcule_pairs_mistakes(t_node *node, int j, int size, int *mistakes)
+{
+	int		total_pairs;
+	t_node	*tmp;
+
+	total_pairs = 0;
+	tmp = node->next;
+	while (j < size)
+	{
+		total_pairs++;
+		if (node->num > tmp->num)
+			(*mistakes)++;
+		tmp = tmp->next;
+		j++;
+	}
+	return (total_pairs);
+}
+
+double	ft_compute_disorder(t_stacks *stacks)
 {
 	int		i;
 	int		j;
-	int 	mistakes;
-	int 	total_pairs;
-	t_node	*tmp;
-	t_stack *a;
-	
+	int		mistakes;
+	int		total_pairs;
+	t_stack	*a;
+
 	if (!stacks)
-        return (0);
+		return (0);
 	mistakes = 0;
 	total_pairs = 0;
 	i = 0;
@@ -30,19 +47,10 @@ double ft_compute_disorder(t_stacks *stacks)
 	while (i < stacks->a->size)
 	{
 		j = i + 1;
-		tmp = a->node->next;
-		while (j <stacks->a->size)
-		{
-			total_pairs++;
-			if (a->node->num > tmp->num)
-				mistakes++;
-			tmp = tmp->next;
-			j++;
-		}
+		total_pairs += calcule_pairs_mistakes(a->node, j, stacks->a->size,
+				&mistakes);
 		a->node = a->node->next;
 		i++;
 	}
-	// if (stacks->strategy->adaptive)
-    //     redirect_to_right_flag(stacks, (double)mistakes / (double)total_pairs);
-   	return ((double)mistakes / (double)total_pairs);
+	return ((double)mistakes / (double)total_pairs);
 }

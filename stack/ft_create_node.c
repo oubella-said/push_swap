@@ -11,17 +11,18 @@
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
 // function to create the node
-t_node  *ft_create_node(int num)
+t_node	*ft_create_node(int num)
 {
-    t_node  *node;
-    
-    node = malloc(sizeof(t_node));
-    if(!node)
-        return (NULL);
-    node->num = num;
-    node->next = NULL;
-    node->prev = NULL;
-    node->rank = 0;
-    return (node);
+	t_node	*node;
+
+	node = malloc(sizeof(t_node));
+	if (!node)
+		return (NULL);
+	node->num = num;
+	node->next = NULL;
+	node->prev = NULL;
+	node->rank = 0;
+	return (node);
 }
