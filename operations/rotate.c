@@ -6,54 +6,59 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:27:21 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/15 16:44:54 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:14:56 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void ra(t_stacks *stacks)
+void	ra(t_stacks *stacks)
 {
-    if (!stacks || !stacks->a || !stacks->a->node)
-        return ;
-    t_node *tmp = ft_pop_front(stacks->a);
-    ft_add_back(stacks->a, tmp);
-    if (stacks->bench->check)
-    {
-	    stacks->bench->ops[op_ra]++;
-        stacks->bench->total++;
-    }
-    ft_dprintf(1, "ra\n");
+	t_node	*tmp;
+
+	if (!stacks || !stacks->a || !stacks->a->node)
+		return ;
+	tmp = ft_pop_front(stacks->a);
+	ft_add_back(stacks->a, tmp);
+	if (stacks->bench->check)
+	{
+		stacks->bench->ops[op_ra]++;
+		stacks->bench->total++;
+	}
+	ft_dprintf(1, "ra\n");
 }
 
-void rb(t_stacks *stacks)
+void	rb(t_stacks *stacks)
 {
-    if (!stacks || !stacks->b || !stacks->b->node)
-        return ;
-    t_node *tmp = ft_pop_front(stacks->b);
-    ft_add_back(stacks->b, tmp);
+	t_node	*tmp;
+
+	if (!stacks || !stacks->b || !stacks->b->node)
+		return ;
+	tmp = ft_pop_front(stacks->b);
+	ft_add_back(stacks->b, tmp);
 	if (stacks->bench->check)
-    {
-	    stacks->bench->ops[op_rb]++;
-        stacks->bench->total++;
-    }
+	{
+		stacks->bench->ops[op_rb]++;
+		stacks->bench->total++;
+	}
 	ft_dprintf(1, "rb\n");
 }
 
-void rr(t_stacks *stacks)
+void	rr(t_stacks *stacks)
 {
-    t_node *tmp;
-    
-    if (!stacks || !stacks->b || !stacks->b->node|| !stacks->a|| !stacks->a->node)
-        return ;
-    tmp = ft_pop_front(stacks->a);
-    ft_add_back(stacks->a, tmp);
-    tmp = ft_pop_front(stacks->b);
-    ft_add_back(stacks->b, tmp);
+	t_node	*tmp;
+
+	if (!stacks || !stacks->b
+		|| !stacks->b->node || !stacks->a || !stacks->a->node)
+		return ;
+	tmp = ft_pop_front(stacks->a);
+	ft_add_back(stacks->a, tmp);
+	tmp = ft_pop_front(stacks->b);
+	ft_add_back(stacks->b, tmp);
 	if (stacks->bench->check)
-    {
-	    stacks->bench->ops[op_rr]++;
-        stacks->bench->total++;
-    }
+	{
+		stacks->bench->ops[op_rr]++;
+		stacks->bench->total++;
+	}
 	ft_dprintf(1, "rr\n");
 }
