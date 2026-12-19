@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/19 16:27:50 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:34:55 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ int	ft_feed_stack(char *arg, t_stacks *stacks)
 	t_node	*tmp;
 	int		i;
 
+	if (!arg || !stacks || !stacks->a)
+		return (0);
 	i = 0;
 	number = ft_atoi(arg);
 	if (number == 0 && ft_strcmp(arg, "0"))
