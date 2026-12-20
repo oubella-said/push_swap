@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_simple.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/18 22:53:31 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:33:40 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 // insertion sort algorithm
-#include "push_swap.h"
+#include "../push_swap.h"
 
 // bubble_sort
 // void	ft_bubble_sort(t_stacks *stacks)

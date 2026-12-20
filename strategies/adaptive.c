@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	ft_adaptive(t_stacks *stacks)
 {

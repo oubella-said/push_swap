@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/18 23:02:21 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/20 01:00:39 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,11 @@ void ft_radix(t_stacks *stacks)
 {
     if(t_bench_fil_c(stacks) == 0)
         return ;
+    if (stacks->a->size <= 5 && stacks->a->size >= 3)
+    {
+        ft_sort_few_num(stacks);
+        return ;
+    }
     int rank = 0;
     int i = 0;
     
