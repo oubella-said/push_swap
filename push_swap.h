@@ -18,7 +18,7 @@ typedef struct s_node
     struct s_node *prev;
 }               t_node;
 
-typedef	enum s_op
+typedef	enum e_op
 {
 	op_sa,
 	op_sb,
