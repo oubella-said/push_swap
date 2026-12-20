@@ -11,18 +11,19 @@
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
 // function to create stack
-t_stack *ft_create_stack(char name)
+t_stack	*ft_create_stack(char name)
 {
-    t_stack *stack;
-    
-    if (!name)
-        return (NULL);
-    stack = malloc(sizeof(t_stack));
-    if(!stack)
-        return(NULL);
-    stack->node = NULL;
-    stack->size = 0;
-    stack->name = name;
-    return (stack);
+	t_stack	*stack;
+
+	if (!name)
+		return (NULL);
+	stack = malloc(sizeof(t_stack));
+	if (!stack)
+		return (NULL);
+	stack->node = NULL;
+	stack->size = 0;
+	stack->name = name;
+	return (stack);
 }

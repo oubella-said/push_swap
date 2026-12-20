@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printdisorder.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:58:03 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 12:12:25 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:29:07 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,11 @@
 
 void	ft_printdisorder(double disorder)
 {
-	int num;
-	
-	num = (int)(disorder * 10000 + 0.5); //0.5 becase of rounding if you want to change num from double to int it remove ,45 but if you add 0.5 befor change it give us the true num but with not . like 42.42 it give us 4242;
+	int	num;
+
+	num = (int)(disorder * 10000 + 0.5);
 	ft_dprintf(2, "[bench] disorder: %d.", num / 100);
 	if (num % 100 < 10)
-		ft_dprintf(2, "0");// here if we have num like this 4506 it while print if first ft_dprintf 45 in here it while print 0 
-	ft_dprintf(2, "%d%%\n", num % 100); // while print 6 and %
+		ft_dprintf(2, "0");
+	ft_dprintf(2, "%d%%\n", num % 100);
 }
-// u need to be 49.56 know it just 4956 because of int it will remove .56;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   benchmark.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:55:09 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/15 16:35:39 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:25:13 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ void	ft_benchmark(t_bench *bench)
 	ft_dprintf(2, "[bench] strategy: %s\n", bench->stategy);
 	ft_dprintf(2, "[bench] total_ops: %d\n", bench->total);
 	ft_dprintf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
-				bench->ops[op_sa], bench->ops[op_sb], bench->ops[op_ss],
-				bench->ops[op_pa], bench->ops[op_pb]);
+		bench->ops[op_sa], bench->ops[op_sb], bench->ops[op_ss],
+		bench->ops[op_pa], bench->ops[op_pb]);
 	ft_dprintf(2, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
-				bench->ops[op_ra], bench->ops[op_rb], bench->ops[op_rr],
-				bench->ops[op_rra], bench->ops[op_rrb], bench->ops[op_rrr]);
+		bench->ops[op_ra], bench->ops[op_rb], bench->ops[op_rr],
+		bench->ops[op_rra], bench->ops[op_rrb], bench->ops[op_rrr]);
 }
