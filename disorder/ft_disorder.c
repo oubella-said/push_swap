@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/18 23:01:03 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:46:18 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,5 @@ double ft_compute_disorder(t_stacks *stacks)
 		a->node = a->node->next;
 		i++;
 	}
-	// if (stacks->strategy->adaptive)
-    //     redirect_to_right_flag(stacks, (double)mistakes / (double)total_pairs);
    	return ((double)mistakes / (double)total_pairs);
 }

@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:06:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/19 17:09:25 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:42:10 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static double	t_bench_fil_cm(t_stacks *stacks)
 {
