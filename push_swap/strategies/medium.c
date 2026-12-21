@@ -3,28 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:12 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/20 01:01:03 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:54:31 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-void mprint(t_stacks *stacks)
-{
-    t_node  *tmp = stacks->a->node;
-    int i;
-    i = 0;
-    while (i < stacks->a->size)
-    {
-        printf("%d", tmp->num);
-        printf(" ");
-        tmp = tmp->next;
-        i++;
-    }
-    printf("\n");
-}
 
 static double t_bench_fil_m(t_stacks *stacks)
 {
@@ -118,5 +104,4 @@ void medium(t_stacks *stacks)
         pa(stacks);    
         past_middle = 0;
     }
-   //mprint(stacks);
 }

@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:33:37 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 15:31:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:44:40 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <stdbool.h>
 # include <stdarg.h> // best to be in another header file
 # include <unistd.h> // best to be in another header file
+// # include "get_next_line.h"
 
 
 typedef struct s_node
@@ -127,19 +128,29 @@ int ft_cheak_is_sorted(t_stacks *stacks);
 
 
 /////////////////get_next_line////////////////////////////////////////////////////////////////////
-char	*ft_strjoin(char const *s1, char const *s2);
-char    *ft_strchr(const char *s, int c);
-char    *get_next_line(int fd);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-int     ft_strrlen(const char *s);
-char	*ft_strdup(const char *s);
-#include <stddef.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <stdio.h>
-#ifndef BUFFER_SIZE
-# define BUFFER_SIZE 1
-#endif
+// char	*ft_strjoin(char const *s1, char const *s2);
+// char    *ft_strchr(const char *s, int c);
+// char    *get_next_line(int fd);
+// char	*ft_substr(char const *s, unsigned int start, size_t len);
+// int     ft_strrlen(const char *s);
+// char	*ft_strdup(const char *s);
+// #include <stddef.h>
+// #include <stdlib.h>
+// #include <unistd.h>
+// #include <fcntl.h>
+// #include <stdio.h>
+// #ifndef BUFFER_SIZE
+// # define BUFFER_SIZE 1
+// #endif
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+
+# endif
+
+char	*ft_strjoin(char *s1, char *s2);
+int		ft_find(const char *s, const char c);
+char	*get_next_line(int fd);
+size_t	ft_strrlen(const char *s);
+
 #endif

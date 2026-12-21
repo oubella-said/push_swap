@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 15:32:29 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:08:51 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,7 @@ int ft_cheak_is_sorted(t_stacks *stacks)
     a = stacks->a->node;
     i = 0;
     if (stacks->b->size > 0)
-    {
-        dprintf(1, "ss"); // are we need it
         return 0;
-    }
     while(i < stacks->a->size - 1)
     {
         if(a->num > a->next->num)

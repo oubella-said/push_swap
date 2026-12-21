@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 15:45:56 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:53:24 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ double	ft_compute_disorder(t_stacks *stacks)
 	int		total_pairs;
 	t_stack	*a;
 
-	if (!stacks || !stacks->a || !stacks->a->size < 2)
+	if (!stacks || !stacks->a || stacks->a->size < 2)
 		return (0);
 	mistakes = 0;
 	total_pairs = 0;

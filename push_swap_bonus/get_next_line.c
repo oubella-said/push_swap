@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 15:26:45 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:47:07 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "push_swap_bonus.h"
 
 char	*ft_strnewline(const char *s)
 {
@@ -52,7 +52,7 @@ char	*ft_rest(char *s, int *err)
 		i++;
 	if (s[i])
 	{
-		p = malloc(((ft_strlen1(s) - i) * sizeof(char)) + 1);
+		p = malloc(((ft_strrlen(s) - i) * sizeof(char)) + 1);
 		if (!p)
 			*err = 1;
 		else

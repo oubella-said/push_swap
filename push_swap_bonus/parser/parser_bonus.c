@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/21 15:33:37 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:42:03 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,9 +81,9 @@ int  ft_manage_input(int argc, char *argv[])
         return 0;
     apply_instructions(stacks);
     if (!ft_cheak_is_sorted(stacks))
-        dprintf(1, "ko\n");
+        write(1, "ko\n", 3);
     else
-        dprintf(1, "ok\n");
+        write(1, "ok\n", 3);
     return 1;
 }
 

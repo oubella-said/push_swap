@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:51:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/21 12:18:17 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:07:30 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,6 @@ t_stacks *ft_create_stacks(t_stack *a, t_stack *b)
 	stacks = malloc(sizeof(t_stacks));
 	if (!stacks||!a ||!b || !op_stack)
 	{
-		printf("sbb");
 		if (a)
 			ft_clear_stack(&a);
 		if (b)

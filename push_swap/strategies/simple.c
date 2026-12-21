@@ -3,29 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:02:05 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/20 00:59:35 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:54:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void gggprint(t_stacks *stacks)
-{
-    t_node  *tmp = stacks->b->node;
-    int i;
-    i = 0;
-    while (i < stacks->b->size)
-    {
-        printf("%d", tmp->rank);
-        printf(" ");
-        tmp = tmp->next;
-        i++;
-    }
-    printf("\n");
-}
 static double t_bench_fil_s(t_stacks *stacks)
 {
     double disorder;
@@ -102,5 +88,4 @@ void ft_selection_sort_s(t_stacks *stacks)
         pa(stacks);
         i++;
     }
-    //gggprint(stacks);
 }

@@ -3,28 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/20 01:00:39 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:54:02 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-void jprint(t_stacks *stacks)
-{
-    t_node  *tmp = stacks->a->node;
-    int i;
-    i = 0;
-    while (i < stacks->a->size)
-    {
-        printf("%d", tmp->num);
-        printf(" ");
-        tmp = tmp->next;
-        i++;
-    }
-    printf("\n");
-}
 
 static double t_bench_fil_c(t_stacks *stacks)
 {
@@ -88,5 +74,4 @@ void ft_radix(t_stacks *stacks)
         j = 0;
         i++;
     }
-    //jprint(stacks);
 }
