@@ -15,8 +15,8 @@
 t_bench	*ft_create_bench(void)
 {
 	t_bench	*bench;
-	int	i;
-	
+	int		i;
+
 	bench = malloc(sizeof(t_bench));
 	if (!bench)
 		return (NULL);
@@ -34,28 +34,28 @@ t_bench	*ft_create_bench(void)
 
 t_strategy	*ft_create_strategy(void)
 {
-	t_strategy *strategy;
-	
+	t_strategy	*strategy;
+
 	strategy = malloc(sizeof(t_strategy));
 	if (!strategy)
 		return (NULL);
 	strategy->adaptive = false;
-    strategy->simple = false;
-    strategy->medium = false;
-    strategy->complex = false;
-	return(strategy);
+	strategy->simple = false;
+	strategy->medium = false;
+	strategy->complex = false;
+	return (strategy);
 }
 
-t_stacks *ft_create_stacks(t_stack *a, t_stack *b)
+t_stacks	*ft_create_stacks(t_stack *a, t_stack *b)
 {
-    t_stacks	*stacks;
+	t_stacks	*stacks;
 	t_strategy	*strategy;
 	t_bench		*bench;
-	
+
 	stacks = malloc(sizeof(t_stacks));
-    strategy = ft_create_strategy();
-    bench = ft_create_bench();
-	if (!strategy||!bench||!stacks||!a ||!b)
+	strategy = ft_create_strategy();
+	bench = ft_create_bench();
+	if (!strategy || !bench || !stacks || !a || !b)
 	{
 		if (a)
 			ft_clear_stack(&a);
@@ -69,8 +69,8 @@ t_stacks *ft_create_stacks(t_stack *a, t_stack *b)
 		return (NULL);
 	}
 	stacks->a = a;
-    stacks->b = b;
+	stacks->b = b;
 	stacks->strategy = strategy;
 	stacks->bench = bench;
-    return (stacks);
+	return (stacks);
 }

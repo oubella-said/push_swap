@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/21 12:33:24 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 15:16:47 by mgougriz         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #ifndef PUSH_SWAP_H
 #define PUSH_SWAP_H
 
@@ -124,6 +112,7 @@ void ranking(t_stacks *stacks);
 //benchmark
 void	ft_benchmark(t_bench *bench);
 void	ft_printdisorder(double disorder);
+// void redirect_to_right_flag(t_stacks *stacks, double disorder);
 
 //dprintf // best to be in another header file
 int		ft_putchar(int fd, char c);
@@ -142,4 +131,8 @@ void    ft_chunk_based(t_stacks *stacks);
 void ft_radix(t_stacks *stacks);
 //Ranking
 void	ft_adaptive(t_stacks *stacks);
+void ranking(t_stacks *stacks);
+
+//3 & 5 && 4 elements sort
+void ft_sort_few_num(t_stacks *stacks);
 #endif

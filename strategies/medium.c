@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:11:12 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/18 23:02:44 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/20 01:01:03 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,11 @@ void medium(t_stacks *stacks)
     int past_middle = 0;
     if(t_bench_fil_m(stacks) == 0)
         return ;
+    if (stacks->a->size <= 5 && stacks->a->size >= 3)
+    {
+        ft_sort_few_num(stacks);
+        return ;
+    }
     tmp = stacks->a->node;   
     int pars = ft_squirt(stacks->a->size);
     while(stacks->a->size > 0)

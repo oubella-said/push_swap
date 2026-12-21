@@ -96,6 +96,11 @@ void	ft_chunk_based(t_stacks *stacks)
 		return ;
 	if (t_bench_fil_mm(stacks) == 0)
 		return ;
+	if (stacks->a->size <= 5 && stacks->a->size >= 3)
+    {
+        ft_sort_few_num(stacks);
+        return ;
+    }
 	chunk = ft_sqrt(stacks->a->size - 1);
 	if (chunk < 1)
 		chunk = 1;
