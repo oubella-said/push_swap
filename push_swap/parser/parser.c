@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/19 16:48:55 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/22 00:24:57 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,19 +17,15 @@ int	ft_feed_stack(char *arg, t_stacks *stacks)
 	int		number;
 	t_node	*tmp;
 	int		i;
+	t_node	*node;
 
 	if (!arg || !stacks || !stacks->a)
 		return (0);
-	i = 0;
 	number = ft_atoi(arg);
 	if (number == 0 && ft_strcmp(arg, "0"))
 		return (0);
-	if (!stacks->a->node)
-	{
-		ft_add_front(stacks->a, ft_create_node(number));
-		return (1);
-	}
 	tmp = stacks->a->node;
+	i = 0;
 	while (i < stacks->a->size)
 	{
 		if (tmp->num == number)
@@ -37,9 +33,14 @@ int	ft_feed_stack(char *arg, t_stacks *stacks)
 		i++;
 		tmp = tmp->next;
 	}
+	node = ft_create_node(number);
+	if (!node)
+		return (0);
 	ft_add_back(stacks->a, ft_create_node(number));
 	return (1);
 }
+
+
 
 int	ft_manage_splits(char *arg, t_stacks *stacks)
 {
@@ -50,10 +51,17 @@ int	ft_manage_splits(char *arg, t_stacks *stacks)
 		return (0);
 	i = 0;
 	args = ft_split(arg, ' ');
+	if (!args)
+		return (0);
 	while (args[i])
 	{
 		if (!ft_feed_stack(args[i], stacks))
+		{
+			while (args[i])
+				free(args[i++]);
+			free(args);
 			return (0);
+		}
 		free(args[i]);
 		i++;
 	}

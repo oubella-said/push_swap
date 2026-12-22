@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:02:05 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/21 15:54:48 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/21 23:50:02 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ static double t_bench_fil_s(t_stacks *stacks)
 int  get_lower_value(t_stack *stack, int *position)
 {
     int i;
-    t_node *node = stack->node;
     t_node *tmp = stack->node;
     int number;
 
