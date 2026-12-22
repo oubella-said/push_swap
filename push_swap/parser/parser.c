@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/22 10:19:09 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:03:19 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	*ft_malloc(size_t size)
 	count++;
 	if (count == 5)
 		return (NULL);
-	return (malloc(size));
+	return (malloc(size)); // remove
 }
 
 int	ft_manage_splits(char *arg, t_stacks *stacks)
@@ -82,8 +82,6 @@ int	ft_manage_input(int argc, char *argv[])
 	int			i;
 	t_stacks	*stacks;
 
-	if (!argc || !argv)
-		return (0);
 	stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
 	if (!stacks)
 		return (0);
