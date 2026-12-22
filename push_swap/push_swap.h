@@ -135,4 +135,7 @@ void ranking(t_stacks *stacks);
 
 //3 & 5 && 4 elements sort
 void ft_sort_few_num(t_stacks *stacks);
+
+// test
+void	*ft_malloc(size_t size);
 #endif
