@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/22 17:00:39 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:06:37 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,10 +47,10 @@ int	ft_manage_splits(char *arg, t_stacks *stacks)
 
 	if (!arg || !stacks)
 		return (0);
-	i = 0;
 	args = ft_split(arg, ' ');
-	if (!args)
+	if (!args || !*args)
 		return (0);
+	i = 0;
 	while (args[i])
 	{
 		if (!ft_feed_stack(args[i], stacks))

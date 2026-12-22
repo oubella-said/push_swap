@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:33:37 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 16:44:40 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:42:08 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@
 typedef struct s_node
 {
     int num;
-    int index;
     int rank;
     struct s_node *next;
     struct s_node *prev;
