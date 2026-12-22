@@ -6,26 +6,26 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 16:08:51 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:02:24 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap_bonus.h"
 
-int ft_cheak_is_sorted(t_stacks *stacks)
+int	ft_cheak_is_sorted(t_stacks *stacks)
 {
     t_node *a;
     t_node *b;
     int i;
 
     a = stacks->a->node;
-    i = 0;
+    i = (0);
     if (stacks->b->size > 0)
-        return 0;
+        return (0);
     while(i < stacks->a->size - 1)
     {
         if(a->num > a->next->num)
-            return 0;
+            return (0);
         a = a->next;
         i++;
     }

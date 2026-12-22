@@ -6,13 +6,13 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/22 12:23:56 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:00:39 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap_bonus.h"
 
-int	ft_feed_stack(char *arg,t_stacks *stacks)
+int	ft_feed_stack(char *arg, t_stacks *stacks)
 {
 	int		number;
 	t_node	*tmp;
@@ -67,7 +67,7 @@ int	ft_manage_splits(char *arg, t_stacks *stacks)
 	return (1);
 }
 
-int ft_manage_digit(int argc, char *argv[], t_stacks *stacks)
+int	ft_manage_digit(int argc, char *argv[], t_stacks *stacks)
 {
 	int	i;
 
@@ -86,7 +86,7 @@ int	ft_manage_input(int argc, char *argv[])
 	t_stacks	*stacks;
 
 	stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
-	if	(!stacks)
+	if (!stacks)
 		return (0);
 	if (!ft_manage_digit(argc, argv, stacks) || stacks->a->size == 0)
 	{
