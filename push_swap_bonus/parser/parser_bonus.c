@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/22 18:06:37 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 18:40:47 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,7 @@ int	ft_manage_input(int argc, char *argv[])
 		write(1, "KO\n", 3);
 	else
 		write(1, "OK\n", 3);
+	ft_clear_stacks(stacks);
 	return (1);
 }
 

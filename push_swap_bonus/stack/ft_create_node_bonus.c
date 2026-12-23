@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:11:32 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/23 15:45:38 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:53:57 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ t_node	*ft_create_node(int num)
 	node->num = num;
 	node->next = NULL;
 	node->prev = NULL;
-	node->rank = 0;
 	return (node);
 }
 
