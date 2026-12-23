@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/22 17:27:38 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 20:55:50 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,16 +38,6 @@ int	ft_feed_stack(char *arg, t_stacks *stacks)
 		return (0);
 	ft_add_back(stacks->a, node);
 	return (1);
-}
-
-void	*ft_malloc(size_t size)
-{
-	static int count;
-
-	count++;
-	if (count == 5)
-		return (NULL);
-	return (malloc(size)); // remove
 }
 
 int	ft_manage_splits(char *arg, t_stacks *stacks)
