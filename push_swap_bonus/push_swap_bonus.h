@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:33:37 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/22 18:42:08 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:08:49 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ typedef struct s_operation
     t_op op;
     struct s_operation *next;
 	struct s_operation *prev;
-	int size;
 }               t_operation;
 
 typedef struct s_op_stack
