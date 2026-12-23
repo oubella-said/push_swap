@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:20:22 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/23 14:02:00 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:51:06 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-int	strcmp(const char *s1, const char *s2)
+int	ft_strcmp(const char *s1, const char *s2)
 {
 	size_t	i;
 
@@ -34,4 +34,26 @@ int	strcmp(const char *s1, const char *s2)
 	while (s1[i] && s2[i] && s1[i] == s2[i])
 		i++;
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+}
+
+size_t ft_strlcpy(char *dest, const char *src, size_t size)
+{
+	size_t	i;
+	size_t	lensrc;
+
+	i = 0;
+	if (!src)
+		return (0);
+	lensrc = ft_strlen(src);
+	if (size == 0)
+		return (lensrc);
+	if (!dest)
+		return(0);
+	while (i < size - 1 && src[i])
+	{
+		dest[i] = src[i];
+		i++;
+	}
+	dest[i] = '\0';
+	return (lensrc);
 }

@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/23 14:03:14 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:33:36 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,7 @@ the function that would take the output from
 the usre and feed it to teh outher functions
 */
 #include "../push_swap.h"
-#include <string.h>
-char	**ft_split(char const *s, char c);
-int	ft_atoi(const char *nptr);
+
 int ft_feed_stack(char *arg,t_stacks *stacks)
 {
     int number;
@@ -60,6 +58,7 @@ int ft_manage_splits(char *arg, int *space, t_stacks *stacks)
     }
     return 1;
 }
+
 int     ft_isdigit(char *arg, t_stacks *stacks)
 {
     int space = 0;
@@ -78,33 +77,34 @@ int     ft_isdigit(char *arg, t_stacks *stacks)
         return 0;
     return (1);
 }
+
 int  ft_isflag(char *flag, t_stacks *stacks)
 {
     if(stacks->strategy->simple || stacks->strategy->medium || stacks->strategy->complex)
-            return 0;
-    else if (!strcmp(flag, "--simple"))
+            return 0; // check stacks first than strategy;
+    else if (!ft_strcmp(flag, "--simple"))
     {
         stacks->strategy->simple = true;
         return 1;
     }
-    else if (!strcmp(flag, "--medium"))
+    else if (!ft_strcmp(flag, "--medium"))
     {
         stacks->strategy->medium = true;
         return 1;
     }
-    else if (!strcmp(flag, "--complex"))
+    else if (!ft_strcmp(flag, "--complex"))
     {
         stacks->strategy->complex = true;
         return 1;
     }
-    else if (!strcmp(flag, "--bench"))
+    else if (!ft_strcmp(flag, "--bench"))
     {
         if(!stacks || !stacks->bench || stacks->bench->check)//fix add : add a ft_is_mode
             return 0;
         stacks->bench->check = true;
         return 1;
     }
-    else if (!strcmp(flag, "--adaptive"))
+    else if (!ft_strcmp(flag, "--adaptive"))
     {
         if(stacks->strategy->adaptive)//fix 
             return 0;
@@ -161,9 +161,11 @@ int  ft_manage_input(int argc, char *argv[])
         }
         i++;
     }
-    ggprint(stacks);
+	ft_manage_modes(stacks);
+    //ggprint(stacks); // function print the number;
     return 1;
 }
+
 int     main(int argc, char *argv[])
 {
     if (argc <= 1)

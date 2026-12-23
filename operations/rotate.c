@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:27:21 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/03 22:30:41 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:24:11 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
 void ra(t_stacks *stacks)
 {
     if (!stacks || !stacks->a || !stacks->a->node)

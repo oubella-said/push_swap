@@ -5,6 +5,7 @@
 # include <limits.h>
 # include <stdio.h>
 # include <stdbool.h>
+
 typedef struct s_node
 {
     int num;
@@ -21,8 +22,7 @@ typedef struct s_stack
     char name;
 }               t_stack;
 
-
-typedef struct s_stratigie
+typedef struct s_strategy
 {
     bool adaptive;
     bool simple;
@@ -73,5 +73,12 @@ void    ft_clear_stack(t_stack **stack);
 //stacks operations
 void    ft_clear_stacks(t_stacks *stacks);
 t_stacks *ft_create_stacks(t_stack *a, t_stack *b);
+
+//utils functions
+char	**ft_split(char const *s, char c);
+int	ft_atoi(const char *nptr);
+size_t ft_strlcpy(char *dest, const char *src, size_t size);
+int	ft_strcmp(const char *s1, const char *s2);
+size_t	ft_strlen(const char *s);
 
 #endif

@@ -6,20 +6,22 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:13:47 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/23 14:01:50 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:41:17 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void sa(t_stacks *stacks)
+static void    ft_swap(t_stack *stack)
 {
-    if (!stacks || !stacks->a || !stacks->a->node || !stacks->a->node->next)
+    t_node  *first;
+    t_node  *second;
+    if(!stack || stack->size < 2)
         return ;
-    int tmp;
-    tmp = stacks->a->node->num;
-    stacks->a->node->num = stacks->a->node->next->num;
-    stacks->a->node->next->num = tmp;
+    first = ft_pop_front(stack);
+    second = ft_pop_front(stack);
+    ft_add_front(stack, first);
+    ft_add_front(stack, second);
 }
 
 void sa(t_stacks *stacks)
@@ -37,10 +39,7 @@ void sb(t_stacks *stacks)
 }
 
 void ss(t_stacks *stacks)
-void ss(t_stacks *stacks)
 {
-    sa(stacks);
-    sb(stacks);
     sa(stacks);
     sb(stacks);
 }
