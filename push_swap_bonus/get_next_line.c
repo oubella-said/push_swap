@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 16:47:07 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:49:06 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@ char	*ft_strnewline(const char *s)
 	i = 0;
 	while (s[i] && s[i] != '\n')
 		i++;
-	// if (s[i] == '\n')
-	// 	i++;
 	p = malloc((i * sizeof(char)) + 1);
 	if (!p)
 		return (NULL);
