@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/24 22:43:49 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 22:55:41 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	ft_manage_input(int argc, char *argv[])
 		i++;
 	}
 	if (stacks->a->size <= 1)
-		return 0;
+		return (0);
 	if (!stacks->strategy->complex && !stacks->strategy->medium
 		&& !stacks->strategy->simple && !stacks->strategy->adaptive)
 		stacks->strategy->adaptive = true;

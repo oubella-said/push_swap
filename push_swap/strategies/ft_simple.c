@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/24 22:45:51 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 22:56:42 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static double	t_bench_fil_sm(t_stacks *stacks)
 	return (disorder);
 }
 
-static void ft_pb_lower_value(t_stacks *stacks, int rank)
+static void	ft_pb_lower_value(t_stacks *stacks, int rank)
 {
 	t_node	*tmp;
 	int		i;
