@@ -3,22 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/24 22:19:42 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/24 22:42:27 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+#include "stdio.h"
 
+// GOAT Arthur asks: What is feed ??? you can't answer ==?> Rjaaa3
 int	ft_feed_stack(char *arg, t_stacks *stacks)
 {
 	int		number;
-	t_node	*tmp;
-	int		i;
 	t_node	*node;
+	int		i;
+	t_node	*tmp;
 
+	// Arthur said: Dead code here
 	if (!arg || !stacks || !stacks->a)
 		return (0);
 	number = ft_atoi(arg);
@@ -28,6 +31,7 @@ int	ft_feed_stack(char *arg, t_stacks *stacks)
 	i = 0;
 	while (i < stacks->a->size)
 	{
+		// Ok, Ok: Check duplicate good work!!
 		if (tmp->num == number)
 			return (0);
 		i++;
@@ -47,6 +51,7 @@ int	ft_manage_splits(char *arg, t_stacks *stacks)
 
 	if (!arg || !stacks)
 		return (0);
+	// GOAT Arthur asks: Why not all white spaces ? you can't  answer ==?> Rjaaa3
 	args = ft_split(arg, ' ');
 	if (!args || !*args)
 		return (0);
@@ -98,9 +103,13 @@ int	ft_manage_input(int argc, char *argv[])
 
 int	main(int argc, char *argv[])
 {
+	// Added by the GOAT Arthur:
+	// if (argc == 1)
+	// 	return (1);
 	if (ft_manage_input(argc, argv) == 0)
 	{
 		ft_dprintf(2, "Error\n");
 		return (-1);
 	}
+	// Arthur: Where is the return of the main function ??
 }
