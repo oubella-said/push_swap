@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/24 20:49:55 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 20:55:25 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,6 @@ static int	ft_sign(char nptr, size_t *i)
 	}
 	return (sign);
 }
-
-// result = 2147483647 + 1, sign = -1
 
 int	ft_atoi(const char *nptr)
 {
