@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:06:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 15:47:29 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 10:28:15 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	ft_bits(int rank_bits)
 	return (i);
 }
 
-void	ft_radix_m(t_stacks *stacks)
+void	ft_radix(t_stacks *stacks)
 {
 	int	i;
 	int	j;
