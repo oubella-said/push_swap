@@ -6,11 +6,11 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:11:20 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/09 17:12:15 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 20:55:40 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_dprintf.h"
+#include "../push_swap.h"
 
 int	ft_putchar(int fd, char c)
 {
