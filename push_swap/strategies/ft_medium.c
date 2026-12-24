@@ -55,14 +55,11 @@ void	ft_take_chunks(t_stacks *stacks, int chunk)
 	while (stacks->a->size > 0)
 	{
 		j = 0;
-		medium = (i * chunk) - chunk / 2;
 		while (j < chunk && stacks->a->size > 0)
 		{
 			if (stacks->a->node->rank < i * chunk)
 			{
 				pb(stacks);
-				if (stacks->b->node->rank < medium)
-					rb(stacks);
 				j++;
 			}
 			else
@@ -72,7 +69,7 @@ void	ft_take_chunks(t_stacks *stacks, int chunk)
 	}
 }
 
-int	ft_position_rank(t_stacks *stacks)
+void	ft_pb_biggest_value(t_stacks *stacks)
 {
 	t_node	*tmp;
 	int		i;
@@ -84,7 +81,17 @@ int	ft_position_rank(t_stacks *stacks)
 		tmp = tmp->next;
 		i++;
 	}
-	return (i);
+	if (i <= stacks->b->size / 2)
+	{
+		while (stacks->b->node->rank != stacks->b->size - 1)
+			rb(stacks);
+	}
+	else
+	{
+		while (stacks->b->node->rank != stacks->b->size - 1)
+			rrb(stacks);
+	}
+	pa(stacks);
 }
 
 void	ft_chunk_based(t_stacks *stacks)
@@ -97,25 +104,16 @@ void	ft_chunk_based(t_stacks *stacks)
 	if (t_bench_fil_mm(stacks) == 0)
 		return ;
 	if (stacks->a->size <= 5 && stacks->a->size >= 3)
-    {
-        ft_sort_few_num(stacks);
-        return ;
-    }
+	{
+		ft_sort_few_num(stacks);
+		return ;
+	}
 	chunk = ft_sqrt(stacks->a->size - 1);
 	if (chunk < 1)
 		chunk = 1;
 	ft_take_chunks(stacks, chunk);
 	while (stacks->b->size > 0)
 	{
-		position = ft_position_rank(stacks);
-		if (position <= stacks->b->size / 2)
-			while (stacks->b->node->rank != stacks->b->size - 1)
-				rb(stacks);
-		else
-		{
-			while (stacks->b->node->rank != stacks->b->size - 1)
-				rrb(stacks);
-		}
-		pa(stacks);
+		ft_pb_biggest_value(stacks);
 	}
 }
