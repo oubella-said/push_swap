@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/21 15:47:40 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 22:13:35 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,21 +28,6 @@ static double	t_bench_fil_sm(t_stacks *stacks)
 		stacks->bench->stategy = "Adaptative / O(n²)";
 	return (disorder);
 }
-
-// int	ft_position(t_stacks *stacks, int rank)
-// {
-// 	t_node	*tmp;
-// 	int		i;
-
-// 	i = 0;
-// 	tmp = stacks->a->node;
-// 	while (tmp->rank != rank)
-// 	{
-// 		tmp = tmp->next;
-// 		i++;
-// 	}
-// 	return (i);
-// }
 
 static void ft_pb_lower_value(t_stacks *stacks, int rank)
 {
