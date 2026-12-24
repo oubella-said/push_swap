@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/23 18:40:47 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 22:58:40 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,9 +109,12 @@ int	ft_manage_input(int argc, char *argv[])
 
 int	main(int argc, char *argv[])
 {
+	if (argc == 1)
+		return (1);
 	if (ft_manage_input(argc, argv) == 0)
 	{
-		write(2, "Error\n", 6);
-		return (0);
+		ft_dprintf(2, "Error\n");
+		return (1);
 	}
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:13 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/24 20:55:25 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 23:02:42 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	ft_atoi(const char *nptr)
 		result = result * 10 + nptr[i] - '0';
 		if (result * sign < INT_MIN)
 			return (0);
-		if (result * sign > INT_MAX )
+		if (result * sign > INT_MAX)
 			return (0);
 		i++;
 	}

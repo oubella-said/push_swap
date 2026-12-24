@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:06:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/24 10:28:15 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/24 23:03:36 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,34 +42,38 @@ int	ft_bits(int rank_bits)
 	return (i);
 }
 
+void	ft_pb_elements(t_stacks *stacks, int i)
+{
+	int	size;
+
+	size = stacks->a->size;
+	while (size)
+	{
+		if (((stacks->a->node->rank >> i) & 1) == 0)
+			pb(stacks);
+		else
+			ra(stacks);
+		size--;
+	}
+}
+
 void	ft_radix(t_stacks *stacks)
 {
 	int	i;
-	int	j;
-	int	size;
 	int	size_bits;
 
 	if (t_bench_fil_cm(stacks) == 0)
 		return ;
 	if (stacks->a->size <= 5 && stacks->a->size >= 3)
-    {
-        ft_sort_few_num(stacks);
-        return ;
-    }
+	{
+		ft_sort_few_num(stacks);
+		return ;
+	}
 	i = 0;
 	size_bits = ft_bits(stacks->a->size - 1);
 	while (i < size_bits)
 	{
-		j = 0;
-		size = stacks->a->size;
-		while (j < size)
-		{
-			if (((stacks->a->node->rank >> i) & 1) == 0)
-				pb(stacks);
-			else
-				ra(stacks);
-			j++;
-		}
+		ft_pb_elements(stacks, i);
 		while (stacks->b->size)
 			pa(stacks);
 		i++;
