@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/25 21:17:37 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:19:05 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	ft_selection_sort(t_stacks *stacks)
 
 	if (!stacks || !stacks->a || !stacks->b)
 		return ;
-	if (t_bench_fil_sm(stacks) == 0)
+	if (t_bench_fil_s(stacks) == 0)
 		return ;
 	if (stacks->a->size <= 5 && stacks->a->size >= 3)
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 18:10:40 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/25 16:59:52 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:18:57 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	ft_sqrt(int n)
 	return (i - 1);
 }
 
-static double	t_bench_fil_mm(t_stacks *stacks)
+static double	t_bench_fil_m(t_stacks *stacks)
 {
 	double	disorder;
 
@@ -101,7 +101,7 @@ void	ft_chunk_based(t_stacks *stacks)
 
 	if (!stacks || !stacks->a)
 		return ;
-	if (t_bench_fil_mm(stacks) == 0)
+	if (t_bench_fil_m(stacks) == 0)
 		return ;
 	if (stacks->a->size <= 5 && stacks->a->size >= 3)
 	{

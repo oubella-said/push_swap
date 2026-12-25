@@ -6,13 +6,13 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 20:06:25 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/24 23:03:36 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:19:18 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static double	t_bench_fil_cm(t_stacks *stacks)
+static double	t_bench_fil_c(t_stacks *stacks)
 {
 	double	disorder;
 
@@ -62,7 +62,7 @@ void	ft_radix(t_stacks *stacks)
 	int	i;
 	int	size_bits;
 
-	if (t_bench_fil_cm(stacks) == 0)
+	if (t_bench_fil_c(stacks) == 0)
 		return ;
 	if (stacks->a->size <= 5 && stacks->a->size >= 3)
 	{
