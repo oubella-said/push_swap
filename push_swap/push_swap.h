@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 20:58:51 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/25 14:29:28 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:18:36 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,6 +134,7 @@ void		ranking(t_stacks *stacks);
 
 //simple
 void		ft_selection_sort(t_stacks *stacks);
+void		ft_pb_lower_value(t_stacks *stacks, int rank);
 
 //medium 
 void		ft_chunk_based(t_stacks *stacks);
