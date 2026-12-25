@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/25 18:40:09 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/25 20:58:31 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ int	ft_manage_input(int argc, char *argv[])
 }
 
 int	main(int argc, char *argv[])
-{	
+{
 	if (argc == 1)
 		return (1);
 	if (ft_manage_input(argc, argv) == 0)

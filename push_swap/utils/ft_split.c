@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:20:09 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/25 15:11:15 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:00:07 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static int	ft_count_char(char **arr, const char *s)
 	j = 0;
 	while (s[i])
 	{
-		while (s[i] && (s[i] == ' ' || (s[i]>= 9 && s[i] <= 13)))
+		while (s[i] && (s[i] == ' ' || (s[i] >= 9 && s[i] <= 13)))
 			i++;
 		len = 0;
 		while (s[i] && (s[i] != ' ' && !(s[i] >= 9 && s[i] <= 13)))

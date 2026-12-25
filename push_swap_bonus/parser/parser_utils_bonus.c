@@ -6,30 +6,11 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/25 17:13:07 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:04:52 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap_bonus.h"
-
-int	ft_cheak_is_sorted(t_stacks *stacks)
-{
-	t_node	*tmp;
-	int		i;
-
-	tmp = stacks->a->node;
-	i = (0);
-	if (stacks->b->size > 0)
-		return (0);
-	while (i < stacks->a->size - 1)
-	{
-		if (tmp->num > tmp->next->num)
-			return (0);
-		tmp = tmp->next;
-		i++;
-	}
-	return (1);
-}
 
 void	wich_the_opperation(t_stacks *stacks, t_operation *operations)
 {
@@ -129,7 +110,8 @@ int	ft_isdigit(char *arg, t_stacks *stacks)
 	while (arg[i])
 	{
 		if (!(arg[i] >= '0' && arg[i] <= '9')
-			&& (arg[i] != 32) && (arg[i] != '-') && !(arg[i] >= 9 && arg[i] <= 13))
+			&& (arg[i] != 32) && (arg[i] != '-')
+			&& !(arg[i] >= 9 && arg[i] <= 13))
 			return (0);
 		i++;
 	}

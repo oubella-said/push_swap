@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/25 18:24:47 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:01:59 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,8 @@ int	ft_isdigit(char *arg, t_stacks *stacks)
 	while (arg[i])
 	{
 		if (!(arg[i] >= '0' && arg[i] <= '9')
-			&& (arg[i] != 32) && (arg[i] < 9 && arg[i] > 13) && (arg[i] != '-') && (arg[i] != '+'))
+			&& (arg[i] != 32) && (arg[i] < 9 && arg[i] > 13)
+			&& (arg[i] != '-') && (arg[i] != '+'))
 			return (0);
 		i++;
 	}
