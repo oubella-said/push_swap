@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_utils_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:15:44 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/23 15:04:24 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:13:07 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,7 +129,7 @@ int	ft_isdigit(char *arg, t_stacks *stacks)
 	while (arg[i])
 	{
 		if (!(arg[i] >= '0' && arg[i] <= '9')
-			&& (arg[i] != 32) && (arg[i] != '-'))
+			&& (arg[i] != 32) && (arg[i] != '-') && !(arg[i] >= 9 && arg[i] <= 13))
 			return (0);
 		i++;
 	}

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/24 22:58:40 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 18:07:30 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	ft_manage_splits(char *arg, t_stacks *stacks)
 
 	if (!arg || !stacks)
 		return (0);
-	args = ft_split(arg, ' ');
+	args = ft_split(arg);
 	if (!args || !*args)
 		return (0);
 	i = 0;
@@ -88,7 +88,7 @@ int	ft_manage_input(int argc, char *argv[])
 	stacks = ft_create_stacks(ft_create_stack('a'), ft_create_stack('b'));
 	if (!stacks)
 		return (0);
-	if (!ft_manage_digit(argc, argv, stacks) || stacks->a->size == 0)
+	if (!ft_manage_digit(argc, argv, stacks))
 	{
 		ft_clear_stacks(stacks);
 		return (0);
@@ -113,7 +113,7 @@ int	main(int argc, char *argv[])
 		return (1);
 	if (ft_manage_input(argc, argv) == 0)
 	{
-		ft_dprintf(2, "Error\n");
+		write(2, "Error\n", 6);
 		return (1);
 	}
 	return (0);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_bonus.h                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:33:37 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/23 21:23:36 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:22:55 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ t_operation		*ft_pop_op_front(t_op_stack *op_stack);
 void			ft_clear_operation(t_op_stack **op_stack);
 
 //utils functions
-char			**ft_split(char const *s, char c);
+char			**ft_split(char const *s);
 int				ft_atoi(const char *nptr);
 size_t			ft_strlcpy(char *dest, const char *src, size_t size);
 int				ft_strcmp(const char *s1, const char *s2);

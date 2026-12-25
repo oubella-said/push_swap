@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:29:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/25 14:29:19 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 18:40:09 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,18 +86,18 @@ int	ft_manage_input(int argc, char *argv[])
 		}
 		i++;
 	}
-	if (stacks->a->size <= 1)
-		return (0);
-	if (!stacks->strategy->complex && !stacks->strategy->medium
-		&& !stacks->strategy->simple && !stacks->strategy->adaptive)
-		stacks->strategy->adaptive = true;
+	if (stacks->a->size == 0)
+	{
+		ft_clear_stacks(stacks);
+		return (1);
+	}
 	ft_manage_modes(stacks);
 	ft_clear_stacks(stacks);
 	return (1);
 }
 
 int	main(int argc, char *argv[])
-{
+{	
 	if (argc == 1)
 		return (1);
 	if (ft_manage_input(argc, argv) == 0)

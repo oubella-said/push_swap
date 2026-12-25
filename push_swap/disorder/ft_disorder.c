@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_disorder.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:26:49 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/22 10:52:46 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 18:45:44 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,9 @@ double	ft_compute_disorder(t_stacks *stacks)
 	int		total_pairs;
 	t_stack	*tmp;
 
-	if (!stacks || !stacks->a || stacks->a->size < 2)
+	if (!stacks || !stacks->a)
+		return (0);
+	if (stacks->a->size == 1)
 		return (0);
 	mistakes = 0;
 	total_pairs = 0;

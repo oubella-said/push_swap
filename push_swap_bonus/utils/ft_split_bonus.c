@@ -12,7 +12,7 @@
 
 #include "../push_swap_bonus.h"
 
-static size_t	ft_count_size(const char *s, char c)
+static size_t	ft_count_size(const char *s)
 {
 	size_t	i;
 	size_t	count;
@@ -23,12 +23,12 @@ static size_t	ft_count_size(const char *s, char c)
 	is_words = 0;
 	while (s[i])
 	{
-		if (s[i] != c && !is_words)
+		if (s[i] != ' ' && !is_words && !(s[i] >= 9 && s[i] <= 13))
 		{
 			is_words = 1;
 			count++;
 		}
-		else if (s[i] == c)
+		else if (s[i] == ' ' || (s[i] >= 9 && s[i] <= 13))
 			is_words = 0;
 		i++;
 	}
@@ -54,7 +54,7 @@ static int	ft_create_string(char **arr, size_t place, size_t buffer)
 	return (0);
 }
 
-static int	ft_count_char(char **arr, const char *s, char c)
+static int	ft_count_char(char **arr, const char *s)
 {
 	size_t	i;
 	size_t	j;
@@ -64,10 +64,10 @@ static int	ft_count_char(char **arr, const char *s, char c)
 	j = 0;
 	while (s[i])
 	{
-		while (s[i] && s[i] == c)
+		while (s[i] && s[i] == ' ' || (s[i] >= 9 && s[i] <= 13))
 			i++;
 		len = 0;
-		while (s[i] && s[i] != c)
+		while (s[i] && s[i] != ' ' && !(s[i] >= 9 && s[i] <= 13))
 		{
 			len++;
 			i++;
@@ -83,19 +83,19 @@ static int	ft_count_char(char **arr, const char *s, char c)
 	return (0);
 }
 
-char	**ft_split(const char *s, char c)
+char	**ft_split(const char *s)
 {
 	size_t	size;
 	char	**arr;
 
 	if (!s)
 		return (NULL);
-	size = ft_count_size(s, c);
+	size = ft_count_size(s);
 	arr = malloc((size + 1) * sizeof(char *));
 	if (!arr)
 		return (NULL);
 	arr[size] = NULL;
-	if (ft_count_char(arr, s, c))
+	if (ft_count_char(arr, s))
 		return (NULL);
 	return (arr);
 }

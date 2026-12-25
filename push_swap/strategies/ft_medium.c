@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 18:10:40 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/19 18:10:40 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:59:52 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ void	ft_chunk_based(t_stacks *stacks)
 	int	chunk;
 	int	position;
 
-	if (!stacks || !stacks->a || stacks->a->size < 2)
+	if (!stacks || !stacks->a)
 		return ;
 	if (t_bench_fil_mm(stacks) == 0)
 		return ;

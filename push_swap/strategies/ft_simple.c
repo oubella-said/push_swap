@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_simple.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:50:30 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/24 23:03:45 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:00:05 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	ft_selection_sort(t_stacks *stacks)
 {
 	int	rank;
 
-	if (!stacks || !stacks->a || !stacks->b || stacks->a->size < 2)
+	if (!stacks || !stacks->a || !stacks->b)
 		return ;
 	if (t_bench_fil_sm(stacks) == 0)
 		return ;
