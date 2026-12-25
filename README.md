@@ -181,8 +181,6 @@ Before sorting, `ranking` gives each number a `rank`: its position in sorted ord
 | 0.2 to below 0.5 | chunk-based sort | O(n√n) |
 | 0.5 and above | radix sort | O(n log n) |
 
-**Why these thresholds:** they are the limits given by the subject. Each range uses a method that meets the required complexity.
-
 **Space:** O(n) for the two stacks in every case.
 
 ## Bonus: checker
@@ -198,6 +196,7 @@ Before sorting, `ranking` gives each number a `rank`: its position in sorted ord
 | `Error` | `stderr` | Invalid argument (non-integer, overflow, duplicate) or unknown operation |
 
 With no arguments, `checker` prints nothing and exits.
+If any input line is not a valid operation, `checker` stops immediately, prints `Error` on `stderr`, and exits.
 
 ### Usage
 
@@ -219,8 +218,8 @@ ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker $ARG
 
 | Login | Contributions |
 |-------|---------------|
-| mgougriz | Doubly circular linked list and data structure initialization; `ft_dprintf` (adapted from `ft_printf` to write to a chosen file descriptor); disorder metric; benchmark mode (`--bench`: disorder display, strategy name, and operation counts); mandatory and bonus utility functions (`ft_atoi`, `ft_split`, `ft_strlen`, `ft_strcmp`, `ft_strlcpy`); **bonus (`checker`):** `get_next_line` (reused to read from `stdin`) and stack/operation-list management (create, add, pop, clear) |
-| saoubell | Argument parsing and validation (numbers, duplicates, flags); strategy dispatch; stack operations (`sa` to `rrr`); small sorts (3 to 5 elements) and `ranking`; **bonus (`checker`):** `main`, input handling and validation (`ft_manage_input`, `ft_manage_digit`, `ft_manage_splits`, `ft_feed_stack`, `ft_isdigit`), silent stack operations (`pa` to `ss`), operation reading/dispatch, and sorted verification (`ft_cheak_is_sorted`) |
+| mgougriz | Doubly circular linked list and data structure initialization; `ft_dprintf` (adapted from `ft_printf` to write to a chosen file descriptor); disorder metric; benchmark mode (`--bench`: disorder display, strategy name, and operation counts); utility functions (`ft_atoi`, `ft_split`, `ft_strlen`, `ft_strcmp`, `ft_strlcpy`); **bonus (`checker`):** `get_next_line` (reused to read from `stdin`) and stack/operation-list management (create, add, pop, clear) |
+| saoubell | Argument parsing and validation (numbers, duplicates, flags); strategy; stack operations (`sa` to `rrr`); small sorts (3 to 5 elements) and `ranking`; **bonus (`checker`):** `main`, input handling and validation (`ft_manage_input`, `ft_manage_digit`, `ft_manage_splits`, `ft_feed_stack`, `ft_isdigit`), silent stack operations (`pa` to `ss`), operation reading/dispatch, and sorted verification (`ft_cheak_is_sorted`) |
 
 **Done together:** the `push_swap.h` and `push_swap_bonus.h` header files, and the simple (selection sort), medium (chunk-based), complex (radix sort) and adaptive strategies.
 
