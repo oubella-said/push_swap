@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:51:15 by saoubell          #+#    #+#             */
-/*   Updated: 2026/12/22 10:22:09 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:11:22 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ t_bench	*ft_create_bench(void)
 		return (NULL);
 	bench->check = false;
 	bench->disorder = 0;
+	bench->stategy = NULL;
 	bench->total = 0;
 	i = 0;
 	while (i < 11)

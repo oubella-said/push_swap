@@ -6,13 +6,12 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:11:32 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/22 10:20:24 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:07:18 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-// function to create the node
 t_node	*ft_create_node(int num)
 {
 	t_node	*node;
