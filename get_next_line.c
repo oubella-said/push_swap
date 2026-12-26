@@ -6,7 +6,7 @@
 /*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:36:45 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/23 16:49:06 by mgougriz         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:21:48 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ char	*ft_rest(char *s, int *err)
 		i++;
 	if (s[i])
 	{
-		p = malloc(((ft_strrlen(s) - i) * sizeof(char)) + 1);
+		p = malloc(((ft_strlen(s) - i) * sizeof(char)) + 1);
 		if (!p)
 			*err = 1;
 		else

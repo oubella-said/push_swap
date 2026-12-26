@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_bonus.h                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mgougriz <mgougriz@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:33:37 by mgougriz          #+#    #+#             */
-/*   Updated: 2026/12/25 17:22:55 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:20:42 by mgougriz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,6 +129,6 @@ int				ft_cheak_is_sorted(t_stacks *stacks);
 char			*ft_strjoin(char *s1, char *s2);
 int				ft_find(const char *s, const char c);
 char			*get_next_line(int fd);
-size_t			ft_strrlen(const char *s); // the name must change here 
+size_t			ft_strlen(const char *s);
 
 #endif
